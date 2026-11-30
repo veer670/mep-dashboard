@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEP Works Progress Dashboard</title>
+<style>
+:root{--navy:#1F3A5F;--gold:#B8863B;--bg:#F4F6FA;--card:#fff;--line:#D9DFE8;--ink:#1B2432;--mute:#6B7686;
+--done:#1E8A4C;--wip:#E0A100;--hold:#D6453D;--pend:#8A94A6;--na:#C4CBD6}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 "Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:19px;letter-spacing:.2px}
+header .sub{font-size:12px;opacity:.8}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{font:inherit}
+button{background:#fff;color:var(--navy);border:0;border-radius:6px;padding:7px 12px;cursor:pointer;font-weight:600}
+button:hover{background:#EEF2F7}
+button.gold{background:var(--gold);color:#fff}
+nav{display:flex;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:0 16px;overflow:auto}
+nav a{padding:11px 16px;cursor:pointer;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+nav a.on{color:var(--navy);border-color:var(--gold)}
+main{padding:18px 22px;max-width:1500px;margin:auto}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:30px;font-weight:700;color:var(--navy);line-height:1.1}
+.kpi .l{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin-top:4px}
+.kpi.big{background:var(--navy);color:#fff}.kpi.big .v,.kpi.big .l{color:#fff}
+h2{font-size:15px;margin:22px 0 10px;color:var(--navy);text-transform:uppercase;letter-spacing:.7px;display:flex;justify-content:space-between;align-items:center}
+h2::after{content:"";flex:1;border-top:2px solid var(--gold);margin-left:12px;opacity:.5}
+.bar{height:10px;border-radius:5px;background:#E6EAF1;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.d{background:var(--done)}.w{background:var(--wip)}.h{background:var(--hold)}.p{background:var(--pend)}
+.disc{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.disc .card{cursor:pointer}.disc .card:hover{border-color:var(--gold)}
+.disc .t{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+.disc .m{font-size:12px;color:var(--mute);margin-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th{background:var(--gold);color:#fff;text-align:left;padding:8px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.4px;position:sticky;top:0}
+td{padding:7px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+tr:nth-child(even) td{background:#EEF2F7}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:8px;max-height:640px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.heat td.c{text-align:center;font-weight:700;color:#fff;min-width:76px;cursor:pointer}
+.heat td.c.none{background:#F0F2F6!important;color:#B4BCC8;cursor:default}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700;color:#fff}
+.pill.done{background:var(--done)}.pill.pending{background:var(--pend)}.pill.wip{background:var(--wip)}.pill.hold{background:var(--hold)}.pill.na{background:var(--na)}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:12px;font-size:12px;background:#fff;border:1px solid var(--line)}
+.chip.hold{border-color:var(--hold);color:var(--hold)}.chip.wip{border-color:var(--wip);color:#8a6500}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.filters select,.filters input{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:140px}
+.filters input[type=search]{min-width:230px}
+.grp{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+.grp>summary{padding:9px 14px;cursor:pointer;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:10px}
+.grp>div{padding:0 14px 10px}
+.unit{padding:7px 0;border-top:1px dashed var(--line)}
+.unit b{display:inline-block;min-width:150px}
+.stagebars .r{display:grid;grid-template-columns:minmax(150px,1.2fr) 3fr 90px;gap:10px;align-items:center;padding:4px 0;font-size:13px}
+.note{font-size:12px;color:var(--mute);font-style:italic;margin:6px 0}
+.banner{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13px}
+.banner.warn{background:#FFF4D6;border:1px solid #E8C766}.banner.err{background:#FDE7E5;border:1px solid #E6A19C}.banner.ok{background:#E3F5EA;border:1px solid #9AD3B2}
+.legend span{margin-right:14px;font-size:12px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.cols2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.link{color:var(--navy);text-decoration:underline;cursor:pointer}
+.sheet-head{display:none}
+@media print{
+ header .btns,nav,.filters,.noprint{display:none!important}
+ body{background:#fff;font-size:11px}main{padding:0;max-width:none}
+ .view{display:none!important}.view#v-sum{display:block!important}
+ .sheet-head{display:block;margin-bottom:8px}
+ .card,table{break-inside:avoid}.tw{max-height:none;overflow:visible}
+ th,.pill,.d,.w,.h,.p,.heat td.c,.kpi.big,header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header{padding:8px 14px}
+ @page{size:A4 portrait;margin:10mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="ttl">MEP Works Progress Dashboard</h1><div class="sub" id="sub">Loading…</div></div>
+  <div class="btns">
+    <button id="bRefresh">⟳ Refresh from Drive</button>
+    <button class="gold" id="bPrint">🖨 Print / PDF</button>
+    <button id="bXls">⬇ Excel</button>
+    <button id="bCopy">⧉ Copy summary</button>
+  </div>
+</header>
+<nav id="nav">
+  <a data-v="sum" class="on">Management Summary</a>
+  <a data-v="wp">Work Points</a>
+  <a data-v="prog">Progress Detail</a>
+  <a data-v="hold">Hold-ups &amp; Remarks</a>
+  <a data-v="src">Data Sources</a>
+</nav>
+<main>
+  <div id="status"></div>
+
+  <!-- ===== MANAGEMENT SUMMARY ===== -->
+  <section class="view on" id="v-sum">
+    <div class="sheet-head"><h2 style="margin-top:0">MEP progress — management summary</h2><div class="note" id="printDate"></div></div>
+    <div class="grid kpis" id="kpis"></div>
+    <h2>Progress by discipline <span class="legend noprint" style="font-size:11px;text-transform:none;letter-spacing:0"><span><i class="d"></i>Done</span><span><i class="w"></i>In progress</span><span><i class="h"></i>Hold</span><span><i class="p"></i>Pending</span></span></h2>
+    <div class="grid disc" id="discCards"></div>
+    <h2>Discipline × location (% complete)</h2>
+    <div class="tw" style="max-height:none"><table class="heat" id="heat"></table></div>
+    <div class="note">Click a cell to see the pending work points behind it. Grey = no work points for that combination.</div>
+    <div class="grid cols2">
+      <div><h2>Top pending stages</h2><div class="card stagebars" id="topStages"></div></div>
+      <div><h2>Contractor scorecard</h2><div class="tw" style="max-height:420px"><table id="contr"></table></div></div>
+    </div>
+    <div id="holdSummary"></div>
+    <div class="note">Percent complete = done ÷ (all work points − not applicable). In-progress items (partial %, dates) count as not yet done.</div>
+  </section>
+
+  <!-- ===== WORK POINTS ===== -->
+  <section class="view" id="v-wp">
+    <div class="filters">
+      <select id="fDisc"></select><select id="fCon"></select><select id="fLoc"></select><select id="fStage"></select>
+      <select id="fState"><option value="open">Open: pending + hold + in progress</option><option value="pending">Pending only</option><option value="hold">On hold only</option><option value="wip">In progress only</option><option value="done">Done</option><option value="all">All</option></select>
+      <input type="search" id="fQ" placeholder="Search flat / floor / stage / contractor…">
+      <select id="fView"><option value="grp">Grouped by location</option><option value="tbl">Flat table</option></select>
+      <button id="bCsv" class="gold">⬇ CSV</button>
+    </div>
+    <div class="note" id="wpCount"></div>
+    <div id="wpOut"></div>
+  </section>
+
+  <!-- ===== PROGRESS DETAIL ===== -->
+  <section class="view" id="v-prog">
+    <div class="note">One row per contractor tab. Click a row to open its work points.</div>
+    <div class="tw" style="max-height:none"><table id="progT"></table></div>
+  </section>
+
+  <!-- ===== HOLD-UPS ===== -->
+  <section class="view" id="v-hold">
+    <h2>Items on hold</h2><div class="tw" style="max-height:340px"><table id="holdT"></table></div>
+    <h2>Remarks written in the sheets</h2><div class="tw" style="max-height:420px"><table id="remT"></table></div>
+  </section>
+
+  <!-- ===== SOURCES ===== -->
+  <section class="view" id="v-src">
+    <div class="card" style="margin-bottom:12px">
+      <b>How data flows:</b> every Google Sheet listed below is downloaded when the page opens and every few minutes after that. Edit the sheet → refresh → the dashboard updates. Sheets must be shared <b>“Anyone with the link → Viewer”</b>.
+      Data folder: <a class="link" id="drvLink" target="_blank" rel="noopener">open Drive folder</a>.
+      <div class="filters" style="margin:10px 0 0"><label><input type="checkbox" id="optBlank" checked> Treat empty cells inside a checklist as <b>pending</b></label></div>
+    </div>
+    <div class="tw" style="max-height:none"><table id="srcT"></table></div>
+    <h2>Tabs the dashboard could not read</h2>
+    <div class="note">These tabs have no recognisable status cells (done / pending / % / dates). They are skipped, not hidden — check the sheet layout.</div>
+    <div class="tw" style="max-height:340px"><table id="unT"></table></div>
+  </section>
+</main>
+
+<script src="lib/xlsx.full.min.js"></script>
+<script src="mep-parser.js"></script>
+<script src="sources.js"></script>
+<script>
+(function(){
+'use strict';
+const CFG=window.MEP_CONFIG, SRC=window.MEP_SOURCES, P=window.MEP;
+const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CK='mep-dash-cache-v1';
+let DATA={items:[],remarks:[],srcs:[],at:null,fromCache:false}, timer=null, busy=false;
+const rawStore={};   // sourceIdx -> {tab:aoa}
+
+document.title=CFG.TITLE+' — '+CFG.PROJECT;
+$('#ttl').textContent=CFG.PROJECT+' · '+CFG.TITLE;
+$('#drvLink').href=CFG.DRIVE_FOLDER;
+
+/* ---------------- loading ---------------- */
+function fillMerges(ws,aoa){
+  (ws['!merges']||[]).forEach(m=>{
+    const v=aoa[m.s.r]&&aoa[m.s.r][m.s.c];
+    if(!v||P.classify(v)) return;               // only copy text labels, never status values
+    for(let r=m.s.r;r<=m.e.r;r++)for(let c=m.s.c;c<=m.e.c;c++){
+      if(!aoa[r])aoa[r]=[]; if(!aoa[r][c]) aoa[r][c]=v;
+    }
+  });
+}
+async function loadXlsx(id){
+  const res=await fetch(`https://docs.google.com/spreadsheets/d/${id}/export?format=xlsx&_=${Date.now()}`,{cache:'no-store'});
+  if(!res.ok) throw new Error('HTTP '+res.status+(res.status===401||res.status===403?' (sheet not shared as "Anyone with the link")':''));
+  const wb=XLSX.read(await res.arrayBuffer(),{type:'array'});
+  const out={};
+  wb.SheetNames.forEach(n=>{const ws=wb.Sheets[n];const a=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:'',blankrows:true});fillMerges(ws,a);out[n]=a;});
+  return out;
+}
+async function loadGviz(src){
+  const out={};
+  for(const n of (src.tabs||[])){
+    const url=`https://docs.google.com/spreadsheets/d/${src.id}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(n)}&_=${Date.now()}`;
+    const res=await fetch(url,{cache:'no-store'}); if(!res.ok) continue;
+    const wb=XLSX.read(await res.text(),{type:'string',raw:true});
+    out[n]=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''});
+  }
+  if(!Object.keys(out).length) throw new Error('no tabs readable');
+  return out;
+}
+async function loadOne(src,i){
+  const s={name:src.name,disc:src.disc,id:src.id,ok:false,mode:'',err:'',tabs:[],n:0};
+  try{ rawStore[i]=await loadXlsx(src.id); s.mode='xlsx'; }
+  catch(e1){
+    try{ rawStore[i]=await loadGviz(src); s.mode='csv fallback'; }
+    catch(e2){ s.err=e1.message; return s; }
+  }
+  s.ok=true; return s;
+}
+function reparse(){
+  const items=[],remarks=[],srcs=[];
+  const blank=$('#optBlank').checked;
+  SRC.forEach((src,i)=>{
+    const meta=DATA.srcs[i]||{name:src.name,disc:src.disc,id:src.id,ok:false,err:'not loaded'};
+    const s=Object.assign({},meta,{tabs:[],n:0});
+    if(rawStore[i]){
+      const o=P.parseSource(src,rawStore[i],{blankIsPending:blank});
+      o.items.forEach(x=>items.push(x)); o.remarks.forEach(x=>remarks.push(x)); s.tabs=o.tabs; s.n=o.items.length;
+    }
+    srcs.push(s);
+  });
+  DATA.items=items;DATA.remarks=remarks;DATA.srcs=srcs;
+}
+async function refresh(){
+  if(busy) return; busy=true; $('#bRefresh').textContent='⟳ Loading…';
+  const metas=await Promise.all(SRC.map(loadOne));
+  DATA.srcs=metas;
+  const okN=metas.filter(m=>m.ok).length;
+  if(okN){ reparse(); DATA.at=new Date(); DATA.fromCache=false; saveCache(); }
+  else if(!DATA.items.length && loadCache()){ /* cached */ }
+  DATA.failed=metas.filter(m=>!m.ok);
+  busy=false; $('#bRefresh').textContent='⟳ Refresh from Drive'; render();
+}
+function saveCache(){ try{ localStorage.setItem(CK,JSON.stringify({at:DATA.at,items:DATA.items,remarks:DATA.remarks,srcs:DATA.srcs})); }catch(e){} }
+function loadCache(){
+  try{ const c=JSON.parse(localStorage.getItem(CK)||'null'); if(!c) return false;
+    DATA.items=c.items;DATA.remarks=c.remarks;DATA.srcs=c.srcs;DATA.at=new Date(c.at);DATA.fromCache=true;return true;
+  }catch(e){return false;}
+}
+
+/* ---------------- aggregation ---------------- */
+function tally(list){
+  const t={done:0,pending:0,wip:0,hold:0,na:0,total:0};
+  list.forEach(i=>{t[i.state]++;});
+  t.total=t.done+t.pending+t.wip+t.hold;           // excludes N/A
+  t.pct=t.total?t.done/t.total*100:null;
+  return t;
+}
+function groupBy(list,fn){const m=new Map();list.forEach(i=>{const k=fn(i);if(!m.has(k))m.set(k,[]);m.get(k).push(i);});return m;}
+const pct=v=>v==null?'–':(v>=99.95?'100':v.toFixed(1))+'%';
+const num=n=>n.toLocaleString('en-IN');
+function heatColor(p){ // red → amber → green
+  const h=Math.round(Math.max(0,Math.min(100,p))*1.2); return `hsl(${h},58%,42%)`;
+}
+function barHtml(t){
+  const tot=t.total||1;
+  return `<div class="bar"><i class="d" style="width:${t.done/tot*100}%"></i><i class="w" style="width:${t.wip/tot*100}%"></i><i class="h" style="width:${t.hold/tot*100}%"></i><i class="p" style="width:${t.pending/tot*100}%"></i></div>`;
+}
+function locSort(a,b){
+  const k=s=>{const m=s.match(/^Tower (\d+)/);return m?[0,+m[1]]:[1,0]};
+  const A=k(a),B=k(b); return A[0]-B[0]||A[1]-B[1]||a.localeCompare(b);
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  renderStatus(); renderSummary(); renderFilters(); renderWP(); renderProg(); renderHold(); renderSrc();
+}
+function renderStatus(){
+  const el=$('#status'), okN=DATA.srcs.filter(s=>s.ok).length;
+  let h='';
+  if(!DATA.items.length) h=`<div class="banner err"><b>No data loaded.</b> ${DATA.failed&&DATA.failed.length?esc(DATA.failed[0].err):''} Check your internet connection and that each Google Sheet is shared “Anyone with the link → Viewer”, then press Refresh. See the Data Sources tab.</div>`;
+  else if(DATA.fromCache) h=`<div class="banner warn">Showing the <b>last saved copy</b> from ${DATA.at.toLocaleString()} — live download from Google failed. Press Refresh to retry.</div>`;
+  else if(DATA.failed&&DATA.failed.length) h=`<div class="banner warn"><b>${DATA.failed.length} of ${SRC.length} sheets could not be downloaded</b> (${esc(DATA.failed.map(f=>f.name).join(', '))}). Their numbers are missing from this view. See Data Sources.</div>`;
+  el.innerHTML=h;
+  $('#sub').textContent=DATA.at?`Live from Google Drive · ${okN}/${SRC.length} sheets · updated ${DATA.at.toLocaleString()}`:'Loading…';
+  $('#printDate').textContent='Generated '+new Date().toLocaleString()+' · '+CFG.PROJECT;
+}
+function renderSummary(){
+  const all=DATA.items, T=tally(all);
+  const k=(v,l,c)=>`<div class="card kpi ${c||''}"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+  $('#kpis').innerHTML=k(pct(T.pct),'Overall complete','big')+k(num(T.total),'Work points')+k(num(T.done),'Done')+k(num(T.wip),'In progress')+k(num(T.hold),'On hold')+k(num(T.pending),'Pending (working points)');
+  // discipline cards
+  const byD=groupBy(all,i=>i.disc);
+  $('#discCards').innerHTML=CFG.DISCIPLINES.map(d=>{
+    const l=byD.get(d)||[]; const t=tally(l); const cons=new Set(l.map(i=>i.contractor)).size;
+    return `<div class="card" data-disc="${esc(d)}"><div class="t"><span>${esc(d)}</span><span>${pct(t.pct)}</span></div>${barHtml(t)}
+      <div class="m"><span>${num(t.pending)} pending</span><span>${num(t.wip)} in progress</span><span>${num(t.hold)} hold</span><span>${cons} contractor${cons==1?'':'s'}</span></div></div>`;
+  }).join('');
+  // heatmap
+  const locs=Array.from(new Set(all.map(i=>i.loc))).sort(locSort);
+  let h='<tr><th>Discipline</th>'+locs.map(l=>`<th style="text-align:center">${esc(l)}</th>`).join('')+'<th style="text-align:center">All</th></tr>';
+  CFG.DISCIPLINES.forEach(d=>{
+    const dl=byD.get(d)||[]; const byL=groupBy(dl,i=>i.loc);
+    h+=`<tr><td><b>${esc(d)}</b></td>`;
+    locs.forEach(l=>{const t=tally(byL.get(l)||[]); h+=t.total?`<td class="c" data-disc="${esc(d)}" data-loc="${esc(l)}" style="background:${heatColor(t.pct)}" title="${num(t.pending)} pending of ${num(t.total)}">${pct(t.pct)}</td>`:'<td class="c none">·</td>';});
+    const ta=tally(dl); h+=`<td class="c" data-disc="${esc(d)}" style="background:${ta.total?heatColor(ta.pct):'#999'}">${pct(ta.pct)}</td></tr>`;
+  });
+  $('#heat').innerHTML=h;
+  // top pending stages
+  const open=all.filter(i=>i.state==='pending'||i.state==='hold'||i.state==='wip');
+  const st=[...groupBy(open,i=>i.stage).entries()].map(([s,l])=>({s,n:l.length,d:new Set(l.map(i=>i.disc)).size,first:l[0].disc})).sort((a,b)=>b.n-a.n).slice(0,10);
+  const mx=st.length?st[0].n:1;
+  $('#topStages').innerHTML=st.length?st.map(x=>`<div class="r"><span class="link" data-stage="${esc(x.s)}">${esc(x.s)}</span><div class="bar"><i class="p" style="width:${x.n/mx*100}%"></i></div><span class="num">${num(x.n)}</span></div>`).join(''):'<div class="note">Nothing pending.</div>';
+  // contractor table
+  const byC=[...groupBy(all,i=>i.contractor).entries()].map(([c,l])=>({c,d:l[0].disc,t:tally(l)})).sort((a,b)=>b.t.pending-a.t.pending);
+  $('#contr').innerHTML='<tr><th>Contractor</th><th>Discipline</th><th class="num">Done %</th><th class="num">Pending</th><th class="num">WIP</th><th class="num">Hold</th></tr>'+
+    byC.map(x=>`<tr data-con="${esc(x.c)}" style="cursor:pointer"><td>${esc(x.c)}</td><td>${esc(x.d)}</td><td class="num">${pct(x.t.pct)}</td><td class="num">${num(x.t.pending)}</td><td class="num">${num(x.t.wip)}</td><td class="num">${num(x.t.hold)}</td></tr>`).join('');
+  // hold summary
+  const hold=all.filter(i=>i.state==='hold');
+  $('#holdSummary').innerHTML=hold.length?`<h2>Needs management attention</h2><div class="card"><b>${num(hold.length)} work point${hold.length==1?' is':'s are'} marked on hold / blocked</b> across ${new Set(hold.map(i=>i.contractor)).size} contractor(s). <span class="link" data-go="hold">View hold-ups →</span></div>`:'';
+}
+
+/* ---- work points explorer ---- */
+function fillSel(id,label,vals){
+  const el=$(id), cur=el.value;
+  el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('');
+  if(vals.includes(cur)) el.value=cur;
+}
+function renderFilters(){
+  const a=DATA.items;
+  fillSel('#fDisc','All disciplines',CFG.DISCIPLINES.filter(d=>a.some(i=>i.disc===d)));
+  fillSel('#fCon','All contractors',[...new Set(a.map(i=>i.contractor))].sort());
+  fillSel('#fLoc','All locations',[...new Set(a.map(i=>i.loc))].sort(locSort));
+  fillSel('#fStage','All stages',[...new Set(a.map(i=>i.stage))].sort());
+}
+function wpFiltered(){
+  const d=$('#fDisc').value,c=$('#fCon').value,l=$('#fLoc').value,s=$('#fStage').value,st=$('#fState').value,q=$('#fQ').value.trim().toLowerCase();
+  return DATA.items.filter(i=>{
+    if(d&&i.disc!==d)return false; if(c&&i.contractor!==c)return false; if(l&&i.loc!==l)return false; if(s&&i.stage!==s)return false;
+    if(st==='open'){ if(!(i.state==='pending'||i.state==='hold'||i.state==='wip'))return false; }
+    else if(st!=='all'&&i.state!==st)return false;
+    if(q&&!(i.unit+' '+i.stage+' '+i.contractor+' '+i.loc+' '+i.tab+' '+i.part).toLowerCase().includes(q))return false;
+    return true;
+  });
+}
+const stl={pending:'Pending',wip:'In progress',hold:'On hold',done:'Done',na:'N/A'};
+function renderWP(){
+  const list=wpFiltered(); const out=$('#wpOut');
+  $('#wpCount').textContent=num(list.length)+' work point'+(list.length==1?'':'s')+' match'+(list.length==1?'es':'')+' your filters';
+  if(!list.length){out.innerHTML='<div class="card">Nothing matches — change the filters.</div>';return;}
+  if($('#fView').value==='tbl'){
+    const lim=list.slice(0,1500);
+    out.innerHTML='<div class="tw"><table><tr><th>Discipline</th><th>Contractor</th><th>Location</th><th>Unit</th><th>Stage</th><th>Status</th></tr>'+
+      lim.map(i=>`<tr><td>${esc(i.disc)}</td><td>${esc(i.contractor)}</td><td>${esc(i.loc)}${i.part?' · '+esc(i.part):''}</td><td>${esc(i.unit)}</td><td>${esc(i.stage)}</td><td><span class="pill ${i.state}">${stl[i.state]}</span></td></tr>`).join('')+'</table></div>'+
+      (list.length>lim.length?`<div class="note">Showing first ${lim.length} — narrow the filters or export CSV for all.</div>`:'');
+    return;
+  }
+  const byLoc=groupBy(list,i=>i.loc+(i.part?' · '+i.part:'')+'  ['+i.disc+']');
+  const keys=[...byLoc.keys()].sort((a,b)=>locSort(a,b));
+  let html='',shown=0;
+  const open=keys.length<=3;
+  keys.forEach(k=>{
+    const l=byLoc.get(k), byU=groupBy(l,i=>i.contractor+'|'+i.unit);
+    let u='',n=0;
+    for(const [uk,ul] of byU){
+      if(shown>2000){break;}
+      const [con,unit]=uk.split('|');
+      u+=`<div class="unit"><b>${esc(unit)}</b> ${ul.map(i=>`<span class="chip ${i.state}" title="${esc(i.state)}">${esc(i.stage)}</span>`).join('')}<span class="note"> ${esc(con)}</span></div>`;
+      shown++;n++;
+    }
+    html+=`<details class="grp" ${open?'open':''}><summary><span>${esc(k)}</span><span>${num(l.length)} points · ${byU.size} units</span></summary><div>${u}</div></details>`;
+  });
+  out.innerHTML=html;
+}
+function csvDownload(rows,name){
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
+/* ---- progress detail ---- */
+function renderProg(){
+  const byT=groupBy(DATA.items,i=>i.contractor+'||'+i.tab);
+  const rows=[...byT.entries()].map(([k,l])=>{const [c,t]=k.split('||');return {c,t,d:l[0].disc,loc:l[0].loc,part:l[0].part,T:tally(l)};}).sort((a,b)=>a.d.localeCompare(b.d)||a.c.localeCompare(b.c)||locSort(a.loc,b.loc));
+  $('#progT').innerHTML='<tr><th>Discipline</th><th>Contractor</th><th>Tab</th><th>Location</th><th style="width:200px">Progress</th><th class="num">Done %</th><th class="num">Pending</th><th class="num">WIP</th><th class="num">Hold</th><th class="num">Total</th></tr>'+
+   rows.map(r=>`<tr data-con="${esc(r.c)}" data-tab="${esc(r.t)}" style="cursor:pointer"><td>${esc(r.d)}</td><td>${esc(r.c)}</td><td>${esc(r.t)}</td><td>${esc(r.loc)}${r.part?' · '+esc(r.part):''}</td><td>${barHtml(r.T)}</td><td class="num">${pct(r.T.pct)}</td><td class="num">${num(r.T.pending)}</td><td class="num">${num(r.T.wip)}</td><td class="num">${num(r.T.hold)}</td><td class="num">${num(r.T.total)}</td></tr>`).join('');
+}
+function renderHold(){
+  const h=DATA.items.filter(i=>i.state==='hold');
+  $('#holdT').innerHTML='<tr><th>Discipline</th><th>Contractor</th><th>Location</th><th>Unit</th><th>Stage</th></tr>'+(h.length?h.map(i=>`<tr><td>${esc(i.disc)}</td><td>${esc(i.contractor)}</td><td>${esc(i.loc)}${i.part?' · '+esc(i.part):''}</td><td>${esc(i.unit)}</td><td>${esc(i.stage)}</td></tr>`).join(''):'<tr><td colspan="5">No items marked on hold.</td></tr>');
+  const r=DATA.remarks;
+  $('#remT').innerHTML='<tr><th>Discipline</th><th>Contractor</th><th>Location</th><th>Unit</th><th>Remark</th></tr>'+(r.length?r.map(i=>`<tr><td>${esc(i.disc)}</td><td>${esc(i.contractor)}</td><td>${esc(i.loc)}${i.part?' · '+esc(i.part):''}</td><td>${esc(i.unit)}</td><td>${esc(i.text)}</td></tr>`).join(''):'<tr><td colspan="5">No remark columns found in the sheets.</td></tr>');
+}
+function renderSrc(){
+  $('#srcT').innerHTML='<tr><th>Discipline</th><th>Sheet</th><th>Status</th><th class="num">Tabs read</th><th class="num">Work points</th><th>Open</th></tr>'+
+   DATA.srcs.map(s=>{const ok=(s.tabs||[]).filter(t=>t.ok).length;const bad=(s.tabs||[]).length-ok;
+     return `<tr><td>${esc(s.disc)}</td><td>${esc(s.name)}</td><td>${s.ok?`<span class="pill done">Loaded</span> <span class="note">${esc(s.mode)}</span>`:`<span class="pill hold">Failed</span> <span class="note">${esc(s.err||'')}</span>`}</td><td class="num">${ok}${bad?` <span class="note">(+${bad} unreadable)</span>`:''}</td><td class="num">${num(s.n||0)}</td><td><a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/${esc(s.id)}/edit">sheet ↗</a></td></tr>`;}).join('');
+  const un=[];DATA.srcs.forEach(s=>(s.tabs||[]).forEach(t=>{if(!t.ok)un.push([s.name,t.tab,t.reason]);}));
+  $('#unT').innerHTML='<tr><th>Sheet</th><th>Tab</th><th>Why</th></tr>'+(un.length?un.map(u=>`<tr><td>${esc(u[0])}</td><td>${esc(u[1])}</td><td>${esc(u[2])}</td></tr>`).join(''):'<tr><td colspan="3">All tabs were read.</td></tr>');
+}
+
+/* ---------------- actions ---------------- */
+function goView(v){
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  window.scrollTo(0,0);
+}
+function openWP(f){
+  ['#fDisc','#fCon','#fLoc','#fStage'].forEach(s=>$(s).value='');
+  $('#fQ').value='';$('#fState').value='open';
+  if(f.disc)$('#fDisc').value=f.disc; if(f.con)$('#fCon').value=f.con; if(f.loc)$('#fLoc').value=f.loc; if(f.stage)$('#fStage').value=f.stage; if(f.tab)$('#fQ').value=f.tab;
+  renderWP();goView('wp');
+}
+function summaryText(){
+  const T=tally(DATA.items);
+  const L=[`${CFG.PROJECT} — MEP progress summary (${new Date().toLocaleDateString()})`,`Overall: ${pct(T.pct)} complete · ${num(T.pending)} pending · ${num(T.wip)} in progress · ${num(T.hold)} on hold`,''];
+  const byD=groupBy(DATA.items,i=>i.disc);
+  CFG.DISCIPLINES.forEach(d=>{const t=tally(byD.get(d)||[]);if(t.total)L.push(`• ${d}: ${pct(t.pct)} done, ${num(t.pending)} pending`);});
+  const open=DATA.items.filter(i=>i.state!=='done'&&i.state!=='na');
+  const st=[...groupBy(open,i=>i.stage).entries()].map(([s,l])=>[s,l.length]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  if(st.length){L.push('','Top pending stages:');st.forEach(x=>L.push(`  - ${x[0]}: ${num(x[1])}`));}
+  return L.join('\n');
+}
+function exportXls(){
+  const wb=XLSX.utils.book_new(); const T=tally(DATA.items);
+  const sum=[['Discipline','Done %','Done','In progress','Hold','Pending','Total']];
+  const byD=groupBy(DATA.items,i=>i.disc);
+  CFG.DISCIPLINES.forEach(d=>{const t=tally(byD.get(d)||[]);if(t.total)sum.push([d,+(t.pct).toFixed(1),t.done,t.wip,t.hold,t.pending,t.total]);});
+  sum.push(['ALL',+(T.pct||0).toFixed(1),T.done,T.wip,T.hold,T.pending,T.total]);
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sum),'Summary');
+  const con=[['Contractor','Discipline','Done %','Pending','In progress','Hold','Total']];
+  [...groupBy(DATA.items,i=>i.contractor).entries()].forEach(([c,l])=>{const t=tally(l);con.push([c,l[0].disc,+(t.pct||0).toFixed(1),t.pending,t.wip,t.hold,t.total]);});
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(con),'Contractors');
+  const wp=[['Discipline','Contractor','Location','Part','Tab','Unit','Stage','Status']];
+  DATA.items.filter(i=>i.state!=='done'&&i.state!=='na').forEach(i=>wp.push([i.disc,i.contractor,i.loc,i.part,i.tab,i.unit,i.stage,stl[i.state]]));
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(wp),'Working points');
+  XLSX.writeFile(wb,'MEP-progress-'+new Date().toISOString().slice(0,10)+'.xlsx');
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const nav=t.closest('nav a'); if(nav) return goView(nav.dataset.v);
+  const go=t.closest('[data-go]'); if(go) return goView(go.dataset.go);
+  const hc=t.closest('td.c[data-disc]'); if(hc) return openWP({disc:hc.dataset.disc,loc:hc.dataset.loc});
+  const dc=t.closest('.disc [data-disc]'); if(dc) return openWP({disc:dc.dataset.disc});
+  const sg=t.closest('[data-stage]'); if(sg) return openWP({stage:sg.dataset.stage});
+  const pr=t.closest('#progT tr[data-con]'); if(pr) return openWP({con:pr.dataset.con,tab:pr.dataset.tab});
+  const cr=t.closest('#contr tr[data-con]'); if(cr) return openWP({con:cr.dataset.con});
+});
+['#fDisc','#fCon','#fLoc','#fStage','#fState','#fView'].forEach(s=>$(s).addEventListener('change',renderWP));
+$('#fQ').addEventListener('input',renderWP);
+$('#bRefresh').onclick=refresh;
+$('#bPrint').onclick=()=>{goView('sum');setTimeout(()=>window.print(),100);};
+$('#bXls').onclick=exportXls;
+$('#bCopy').onclick=()=>{const t=summaryText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#bCopy').textContent='✓ Copied';setTimeout(()=>$('#bCopy').textContent='⧉ Copy summary',1500);}).catch(()=>prompt('Copy summary:',t));};
+$('#bCsv').onclick=()=>csvDownload([['Discipline','Contractor','Location','Part','Tab','Unit','Stage','Status']].concat(wpFiltered().map(i=>[i.disc,i.contractor,i.loc,i.part,i.tab,i.unit,i.stage,stl[i.state]])),'MEP-working-points.csv');
+$('#optBlank').addEventListener('change',()=>{if(Object.keys(rawStore).length){reparse();render();}});
+
+/* ---------------- start ---------------- */
+loadCache(); if(DATA.items.length) render();
+refresh();
+timer=setInterval(()=>{if(!document.hidden)refresh();},CFG.REFRESH_SECONDS*1000);
+})();
+</script>
+</body>
+</html>
