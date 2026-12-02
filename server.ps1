@@ -1,7 +1,7 @@
 # Tiny static web server for the MEP dashboard (no install needed, Windows PowerShell)
 param([int]$Port = 9611)
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$mime = @{'.html'='text/html; charset=utf-8';'.js'='application/javascript; charset=utf-8';'.css'='text/css';'.json'='application/json';'.png'='image/png';'.ico'='image/x-icon'}
+$mime = @{'.html'='text/html; charset=utf-8';'.js'='application/javascript; charset=utf-8';'.css'='text/css';'.json'='application/json';'.png'='image/png';'.jpg'='image/jpeg';'.jpeg'='image/jpeg';'.webp'='image/webp';'.svg'='image/svg+xml';'.ico'='image/x-icon'}
 $l = New-Object System.Net.HttpListener
 $l.Prefixes.Add("http://localhost:$Port/")
 try { $l.Start() } catch { Write-Host "Cannot start on port $Port. Is it already running?" -ForegroundColor Red; exit 1 }

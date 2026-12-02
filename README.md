@@ -6,7 +6,7 @@ Management summary + work-point finder for all MEP contractor checklists (Waterp
 Each sheet is downloaded live when the page opens (and every 2 min). Sheets must be shared *Anyone with the link → Viewer*.
 
 ## Run locally
-Double-click `start-dashboard.bat` (opens http://localhost:9611). Needs internet for the live data.
+Double-click `start-dashboard.bat` (opens http://localhost:48611). Needs internet for the live data.
 
 ## Add / change a contractor sheet
 Edit `sources.js` – one line per sheet (`disc`, `name`, sheet `id`). All tabs are read automatically.

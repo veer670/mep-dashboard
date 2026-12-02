@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homeland — Front page: 20 UI options</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html body,html body *{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+body{background:#0b0d12;color:#e8ebf2;padding:28px 20px 80px}
+.top{max-width:1000px;margin:0 auto 26px}
+.top h1{font-size:26px;font-weight:800}.top p{color:#8b93a7;margin-top:6px;font-size:14px}
+.wrapf{max-width:1000px;margin:0 auto 46px}
+.lab{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.lab b{font-size:22px;font-weight:800;color:#E2B85F}.lab span{font-size:15px;font-weight:700}.lab em{font-style:normal;color:#8b93a7;font-size:13px}
+.f{width:960px;height:600px;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 18px 50px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08)}
+@media(max-width:1000px){.wrapf{overflow-x:auto}}
+/* shared bits */
+.ring{position:relative;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring i{position:absolute;inset:11%;border-radius:50%}
+.ring b{position:relative;font-weight:800;line-height:1}.ring b small{font-size:.5em;font-weight:700;opacity:.7}
+.vb{display:flex;align-items:flex-end;gap:5px}
+.vb div{flex:1;max-width:44px;display:flex;flex-direction:column;align-items:center;gap:3px;justify-content:flex-end;height:100%}
+.vb i{display:block;width:100%;border-radius:3px 3px 0 0;min-height:3px}
+.vb s{text-decoration:none;font-size:9px;font-weight:700;opacity:.75}
+.vb u{text-decoration:none;font-size:9px;font-weight:800;color:#ff7b7b}
+.flag{color:#ff7b7b;font-weight:800}
+.btn{display:inline-block;padding:7px 14px;border-radius:9px;font-size:12px;font-weight:800}
+.logo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:8px;font-weight:900;letter-spacing:.04em}
+
+/* ---------- 1 hub & spoke (current) ---------- */
+.f1{background:radial-gradient(900px 500px at 50% 40%,#161b2a,#0a0c12);padding:20px;display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-rows:1fr 1fr;gap:14px;grid-template-areas:"a m b" "a i b"}
+.f1 .c{border-radius:16px;padding:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:8px}
+.f1 h2{font-size:22px;font-weight:800;letter-spacing:.08em}
+.f1 .m{border-color:#E2B85F;grid-area:m;align-items:center;text-align:center}
+.f1 .row{display:flex;justify-content:space-between;font-size:12px;color:#aab2c5;width:100%}
+.f1 .k{display:flex;gap:6px;width:100%}.f1 .k div{flex:1;background:rgba(255,255,255,.05);border-radius:8px;padding:6px;font-size:10px;color:#8b93a7}.f1 .k b{display:block;color:#fff;font-size:15px}
+/* ---------- 2 split ---------- */
+.f2{background:#0c0f17;display:grid;grid-template-columns:270px 1fr;gap:0}
+.f2 .l{padding:22px;background:linear-gradient(180deg,#1a1630,#0c0f17);border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:14px}
+.f2 .r{padding:18px;display:flex;flex-direction:column;gap:12px}
+.f2 .rw{flex:1;border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:86px 120px 1fr 110px;gap:14px;align-items:center;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.f2 .rw h3{font-size:17px;font-weight:800;letter-spacing:.06em}.f2 .rw small{color:#8b93a7;font-size:11px}
+/* ---------- 3 light executive ---------- */
+.f3{background:#F4F1E9;color:#1d2a44;padding:22px;display:flex;flex-direction:column;gap:14px}
+.f3 .strip{background:#1F3A5F;color:#fff;border-radius:14px;padding:16px 22px;display:flex;align-items:center;gap:26px}
+.f3 .strip .kp{flex:1;border-left:1px solid rgba(255,255,255,.2);padding-left:16px}.f3 .strip .kp b{font-size:24px;display:block;font-weight:800}.f3 .strip .kp span{font-size:11px;letter-spacing:.1em;opacity:.7;text-transform:uppercase}
+.f3 .cols{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.f3 .cd{background:#fff;border-radius:14px;padding:16px;border-top:5px solid var(--c);box-shadow:0 4px 18px rgba(31,58,95,.1);display:flex;flex-direction:column;gap:10px}
+.f3 .cd h3{font-size:18px;font-weight:800;letter-spacing:.05em}
+.f3 table{width:100%;font-size:12px;border-collapse:collapse}.f3 td{padding:4px 0;border-bottom:1px solid #eef0f4}
+.f3 .bar{height:7px;background:#e8ebf2;border-radius:4px;overflow:hidden}.f3 .bar i{display:block;height:100%;background:var(--c)}
+/* ---------- 4 hero + cards ---------- */
+.f4{background:linear-gradient(180deg,#10131c,#0a0c12);padding:22px;display:flex;flex-direction:column;gap:16px}
+.f4 .hero{display:flex;gap:30px;align-items:center;background:linear-gradient(120deg,#241d0e,#12151f 60%);border:1px solid rgba(226,184,95,.35);border-radius:18px;padding:18px 26px}
+.f4 .gl{flex:1;display:flex;flex-direction:column;gap:10px}.f4 .gl div{display:grid;grid-template-columns:70px 1fr 46px;gap:10px;align-items:center;font-size:13px;font-weight:700}
+.f4 .pb{height:9px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}.f4 .pb i{display:block;height:100%;border-radius:5px}
+.f4 .cds{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.f4 .cd{border-radius:16px;padding:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:8px}
+/* ---------- 5 bento ---------- */
+.f5{background:#0e0f14;padding:18px;display:grid;gap:12px;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);grid-template-areas:"m m a b" "m m a c" "h t t c"}
+.f5 .t{border-radius:20px;padding:16px;background:#171922;display:flex;flex-direction:column;gap:6px;overflow:hidden;position:relative}
+.f5 .t h3{font-size:12px;letter-spacing:.14em;color:#8b93a7;font-weight:700}
+.f5 .big{font-size:54px;font-weight:900;line-height:1}
+/* ---------- 6 glass aurora ---------- */
+.f6{background:#0b0716;padding:24px;display:flex;flex-direction:column;gap:16px}
+.f6:before,.f6:after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.7}
+.f6:before{width:420px;height:420px;background:#6b3df0;left:-80px;top:-100px}.f6:after{width:420px;height:420px;background:#1fb2ff;right:-80px;bottom:-120px;opacity:.55}
+.f6>*{position:relative;z-index:1}
+.f6 .g{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:22px}
+.f6 .cds{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f6 .cd{padding:16px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+/* ---------- 7 blueprint ---------- */
+.f7{background:#0a2540;background-image:linear-gradient(rgba(120,190,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,255,.12) 1px,transparent 1px);background-size:24px 24px;color:#cfe6ff;padding:22px;display:flex;flex-direction:column;gap:14px}
+.f7 .bx{border:1.5px solid #6fb7ff;position:relative;padding:14px 16px;background:rgba(10,37,64,.78)}
+.f7 .bx:before{content:attr(data-t);position:absolute;top:-8px;left:12px;background:#0a2540;padding:0 8px;font-size:10px;letter-spacing:.2em;color:#6fb7ff;font-weight:700}
+.f7 .cds{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f7 .ln{display:grid;grid-template-columns:34px 1fr 40px 32px;gap:8px;align-items:center;font-size:11px;padding:3px 0;border-bottom:1px dashed rgba(111,183,255,.3)}
+.f7 .ln i{display:block;height:6px;background:repeating-linear-gradient(90deg,#6fb7ff 0 6px,transparent 6px 9px)}
+/* ---------- 8 heatmap matrix ---------- */
+.f8{background:#0d1017;padding:22px;display:flex;flex-direction:column;gap:14px}
+.f8 .mx{flex:1;display:grid;grid-template-columns:110px repeat(7,1fr);grid-template-rows:34px repeat(3,1fr);gap:6px}
+.f8 .mx>div{border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.f8 .hd{background:none!important;font-size:12px!important;letter-spacing:.1em;color:#8b93a7}
+.f8 .rn{align-items:flex-start!important;padding-left:12px;font-size:14px!important;letter-spacing:.06em}
+.f8 .cell small{font-size:10px;font-weight:700}
+/* ---------- 9 ledger ---------- */
+.f9{background:#111317;padding:26px 30px;display:flex;flex-direction:column;gap:6px}
+.f9 .th,.f9 .tr{display:grid;grid-template-columns:150px 1fr 70px 90px 90px 90px 80px 100px;gap:14px;align-items:center}
+.f9 .th{font-size:10px;letter-spacing:.14em;color:#6f7686;font-weight:700;padding-bottom:8px;border-bottom:1px solid #2a2e38}
+.f9 .tr{flex:1;border-bottom:1px solid #1f232b;font-size:14px}
+.f9 .tr h3{font-size:19px;font-weight:800;letter-spacing:.05em}
+.f9 .pb{height:10px;background:#1d212a;border-radius:2px;overflow:hidden}.f9 .pb i{display:block;height:100%}
+.f9 .tot{border-bottom:none;border-top:2px solid #E2B85F;font-weight:800}
+/* ---------- 10 poster ---------- */
+.f10{background:#f3efe6;color:#14110c;padding:30px 36px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px}
+.f10 .L{display:flex;flex-direction:column;justify-content:space-between}
+.f10 .num{font-size:170px;font-weight:900;line-height:.85;letter-spacing:-.05em}
+.f10 .num small{font-size:60px;letter-spacing:0}
+.f10 .R{display:flex;flex-direction:column;border-top:3px solid #14110c}
+.f10 .gr{flex:1;border-bottom:1px solid #14110c;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px}
+.f10 .gr h3{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.f10 .gr .p{font-size:44px;font-weight:900;letter-spacing:-.04em;color:var(--c)}
+.f10 .gr .sm{grid-column:1/3;font-size:12px;font-weight:600;display:flex;gap:14px}
+
+/* ---------- 11 admin sidebar ---------- */
+.f11{background:#0f1218;display:grid;grid-template-columns:64px 1fr}
+.f11 .rail{background:#0a0c11;border-right:1px solid #1d222c;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0}
+.f11 .rail i{width:34px;height:34px;border-radius:10px;background:#171b24;display:grid;place-items:center;font-style:normal;font-size:13px;color:#8b93a7;font-weight:800}
+.f11 .rail i.on{background:#E2B85F;color:#111}
+.f11 .mn{padding:18px 22px;display:flex;flex-direction:column;gap:14px}
+.f11 .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.f11 .kp div{background:#171b24;border-radius:12px;padding:12px 14px;font-size:11px;color:#8b93a7;border:1px solid #20252f}
+.f11 .kp b{display:block;font-size:24px;color:#fff;margin:2px 0}
+.f11 .cds{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.f11 .cd{background:#171b24;border:1px solid #20252f;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.f11 table{width:100%;font-size:12px;border-collapse:collapse}.f11 td{padding:5px 0;border-bottom:1px solid #222733}
+/* ---------- 12 concentric ---------- */
+.f12{background:radial-gradient(600px 400px at 50% 50%,#1a1f2e,#090b10);display:grid;grid-template-columns:1fr 400px 1fr;align-items:center;padding:20px}
+.f12 .side{display:flex;flex-direction:column;gap:14px;font-size:12px;color:#8b93a7}
+.f12 .side .it{background:rgba(255,255,255,.04);border-left:4px solid var(--c);border-radius:10px;padding:10px 14px}
+.f12 .side .it b{display:block;font-size:20px;color:#fff}
+.f12 .cc{position:relative;width:400px;height:400px}
+.f12 .cc>div{position:absolute;border-radius:50%}
+/* ---------- 13 skyline ---------- */
+.f13{background:linear-gradient(180deg,#0e1424,#0a0d16 70%);padding:20px 26px;display:flex;flex-direction:column;gap:6px}
+.f13 .rowx{flex:1;display:grid;grid-template-columns:150px 1fr 90px;align-items:end;border-bottom:2px solid #2a3350;padding-bottom:4px}
+.f13 .sk{display:flex;gap:12px;align-items:flex-end;height:100%;padding-left:6px}
+.f13 .bd{width:58px;position:relative;background:#141b2e;border:1.5px solid #34406a;border-bottom:none;border-radius:3px 3px 0 0;display:flex;flex-direction:column;justify-content:flex-end;overflow:visible}
+.f13 .bd i{display:block;width:100%;background:var(--c);opacity:.85;background-image:repeating-linear-gradient(0deg,transparent 0 9px,rgba(0,0,0,.28) 9px 11px),repeating-linear-gradient(90deg,transparent 0 11px,rgba(0,0,0,.28) 11px 13px)}
+.f13 .bd u{position:absolute;top:-17px;left:0;right:0;text-align:center;text-decoration:none;font-size:10px;font-weight:800;color:#ff7b7b}
+.f13 .bd s{position:absolute;bottom:3px;left:0;right:0;text-align:center;text-decoration:none;font-size:10px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000}
+/* ---------- 14 kanban ---------- */
+.f14{background:#0e1015;padding:20px;display:flex;flex-direction:column;gap:14px}
+.f14 .cols{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.f14 .col{background:#151820;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px;border-top:4px solid var(--c)}
+.f14 .col h4{font-size:11px;letter-spacing:.16em;color:#8b93a7;display:flex;justify-content:space-between}
+.f14 .col h4 b{color:#fff;font-size:15px;letter-spacing:0}
+.f14 .kc{background:#1d212c;border-radius:10px;padding:10px 12px;font-size:12px;border-left:3px solid var(--g)}
+.f14 .kc b{display:block;font-size:22px;color:#fff}
+/* ---------- 15 neumorphic ---------- */
+.f15{background:#e4e8ee;color:#2b3445;padding:24px;display:flex;flex-direction:column;gap:18px}
+.f15 .nm{background:#e4e8ee;border-radius:22px;box-shadow:9px 9px 20px #c3c8d1,-9px -9px 20px #fff}
+.f15 .in{box-shadow:inset 5px 5px 11px #c3c8d1,inset -5px -5px 11px #fff;border-radius:50%}
+.f15 .cds{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.f15 .cd{padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px}
+/* ---------- 16 HUD ---------- */
+.f16{background:#02070a;color:#6dffb0;padding:22px;display:flex;flex-direction:column;gap:14px;background-image:repeating-linear-gradient(0deg,rgba(109,255,176,.05) 0 1px,transparent 1px 4px)}
+.f16 .hb{border:1px solid #2bd37a;padding:14px 18px;position:relative}
+.f16 .hb:before,.f16 .hb:after{content:"";position:absolute;width:12px;height:12px;border:2px solid #6dffb0}
+.f16 .hb:before{top:-2px;left:-2px;border-right:none;border-bottom:none}.f16 .hb:after{bottom:-2px;right:-2px;border-left:none;border-top:none}
+.f16 .cds{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.f16 .seg{display:flex;gap:2px;height:12px}.f16 .seg i{flex:1;background:#0f2a1d}.f16 .seg i.o{background:#6dffb0;box-shadow:0 0 6px #6dffb0}
+.f16 .tl{display:grid;grid-template-columns:46px 1fr 40px 36px;gap:8px;align-items:center;font-size:11px;padding:3px 0}
+/* ---------- 17 editorial ---------- */
+.f17{background:#fbfaf6;color:#161616;padding:26px 34px;display:flex;flex-direction:column;gap:12px}
+.f17 .hl{border-top:4px double #161616;border-bottom:1px solid #161616;padding:10px 0;display:flex;justify-content:space-between;align-items:baseline}
+.f17 .cds{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.f17 .cd{padding:6px 20px;border-left:1px solid #161616;display:flex;flex-direction:column;gap:8px}.f17 .cd:first-child{border-left:none;padding-left:0}
+.f17 .cd p{font-size:13px;line-height:1.55;color:#3a3a3a}
+.f17 .cd .n{font-size:66px;font-weight:900;letter-spacing:-.04em;line-height:1}
+/* ---------- 18 quad tiles ---------- */
+.f18{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;background:#0b0b0b;padding:6px}
+.f18 .q{padding:22px 28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.f18 .q h3{font-size:16px;letter-spacing:.2em;font-weight:800}
+.f18 .q .gn{font-size:120px;font-weight:900;letter-spacing:-.05em;line-height:.9}
+.f18 .q .gn small{font-size:44px;letter-spacing:0}
+.f18 .q .ft{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+/* ---------- 19 race lanes ---------- */
+.f19{background:#0f1411;padding:22px 30px;display:flex;flex-direction:column;gap:10px;color:#e8f0ea}
+.f19 .ln{flex:1;display:grid;grid-template-columns:120px 1fr 80px;align-items:center;gap:14px}
+.f19 .tr{position:relative;height:46px;background:repeating-linear-gradient(90deg,#1a221d 0 calc(10% - 2px),#232d27 calc(10% - 2px) 10%);border-radius:8px;border:1px solid #2b372f}
+.f19 .tr:after{content:"🏁";position:absolute;right:-4px;top:-6px;font-size:20px}
+.f19 .fl{position:absolute;left:0;top:0;bottom:0;border-radius:7px 0 0 7px;opacity:.85}
+.f19 .mk{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;color:#111;border:3px solid #fff}
+.f19 .dt{position:absolute;bottom:-14px;font-size:9px;font-weight:800;transform:translateX(-50%);color:#9fb0a5}
+.f19 .sc{display:flex;justify-content:space-between;font-size:10px;color:#6d7d73;padding:0 134px 0 134px}
+/* ---------- 20 colour panels ---------- */
+.f20{display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.f20 .pn{padding:92px 26px 22px;display:flex;flex-direction:column;gap:10px;color:#fff}
+.f20 .pn h2{font-size:30px;font-weight:900;letter-spacing:.06em}
+.f20 .pn .bg{font-size:78px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.f20 .tw{display:grid;grid-template-columns:44px 1fr 38px 36px;gap:6px;align-items:center;font-size:11px;font-weight:700}
+.f20 .tw div{height:6px;background:rgba(255,255,255,.28);border-radius:3px;overflow:hidden}.f20 .tw div i{display:block;height:100%;background:#fff}
+.f20 .mg{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#0d0f14;border:2px solid #E2B85F;border-radius:60px;padding:8px 22px 8px 10px;display:flex;align-items:center;gap:12px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+</style></head><body>
+<div class="top"><h1>Front page — 20 UI options</h1><p>Sab mockups mein same sample numbers hain (real data nahi). Number batao jo pasand aaye — wahi dashboard mein lagaunga (Management + MEP / Facade / Interior, tower-wise progress aur tower-wise hold flats ke saath).</p></div>
+<div id="out"></div>
+<script>
+const D={
+ MEP:{p:41,done:1760,wip:319,pend:2125,hold:69,col:'#E2B85F',col2:'#8a6a24',tw:[['T1',41,15],['T2',43,13],['T3',48,15],['T4',34,7],['T5',27,3],['T6',30,5],['Other',45,11]]},
+ Facade:{p:61,done:51,wip:7,pend:19,hold:6,col:'#5AA9FF',col2:'#1e5fa8',tw:[['T1',0,0],['T2',0,0],['T3',0,0],['T4',0,0],['T5',0,0],['T6',0,0],['Other',61,6]]},
+ Interior:{p:43,done:963,wip:181,pend:1016,hold:41,col:'#C58BFF',col2:'#6b3fa0',tw:[['T1',52,7],['T2',42,7],['T3',28,5],['T4',34,5],['T5',26,6],['T6',22,3],['Other',62,8]]}
+};
+const G=Object.keys(D),ALL={p:41.8,done:2774,wip:507,pend:3160,hold:116};
+const ring=(p,c,s,track='rgba(255,255,255,.1)',inner='#0c0f17',tc='#fff',fs)=>`<div class="ring" style="width:${s}px;height:${s}px;background:conic-gradient(${c} ${p*3.6}deg,${track} 0)"><i style="background:${inner}"></i><b style="color:${tc};font-size:${fs||s*.26}px">${p}<small>%</small></b></div>`;
+const vb=(g,h,tc)=>`<div class="vb" style="height:${h}px">`+D[g].tw.filter(t=>g!=='Facade'||t[0]==='Other').map(t=>`<div><u>${t[2]?'⚑'+t[2]:''}</u><i style="height:${Math.max(3,t[1]*.8)}%;background:${D[g].col}"></i><s style="color:${tc||'#aab2c5'}">${t[0]}</s></div>`).join('')+`</div>`;
+const lab=(n,t,d)=>`<div class="lab"><b>${n}</b><span>${t}</span><em>${d}</em></div>`;
+const frames=[];
+
+// 1
+frames.push(['Hub & Spoke','Management beech mein, teeno department side mein (abhi wala)',`<div class="f f1">
+${['MEP','Facade'].map((g,i)=>`<div class="c" style="grid-area:${i?'b':'a'};border-top:3px solid ${D[g].col}"><h2 style="color:${D[g].col}">${g}</h2>${ring(D[g].p,D[g].col,100)}<div class="row"><span>Done ${D[g].done}</span><span>Hold <b class="flag">${D[g].hold}</b></div>${vb(g,120)}<span class="btn" style="background:${D[g].col};color:#111;align-self:flex-start">Open ${g} →</span></div>`).join('')}
+<div class="c m"><div style="font-size:11px;letter-spacing:.2em;color:#E2B85F">MANAGEMENT VIEW</div><h2>MANAGEMENT</h2>${ring(41.8,'#E2B85F',110)}<div class="k"><div><b>2,774</b>DONE</div><div><b>507</b>WIP</div><div><b>3,160</b>PENDING</div><div><b class="flag">116</b>HOLD</div></div></div>
+<div class="c" style="grid-area:i;border-top:3px solid ${D.Interior.col}"><h2 style="color:${D.Interior.col}">Interior</h2><div style="display:flex;gap:14px;align-items:center">${ring(43,D.Interior.col,70)}<div style="flex:1">${vb('Interior',70)}</div></div></div></div>`]);
+
+// 2
+frames.push(['Split Panel','Left mein Management panel, right mein 3 wide department rows',`<div class="f f2"><div class="l"><img style="display:none"><div style="display:flex;gap:10px;align-items:center"><div class="logo" style="background:#1a1a1a;color:#E2B85F;border:1px solid #E2B85F">HL</div><div><div style="font-size:10px;letter-spacing:.18em;color:#E2B85F">HOMELAND · REGALIA</div><b style="font-size:15px">Control Room</b></div></div>
+<div style="font-size:11px;letter-spacing:.2em;color:#8b93a7;margin-top:8px">MANAGEMENT</div>${ring(41.8,'#E2B85F',170,'rgba(255,255,255,.1)','#171227')}
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#8b93a7">${[['2,774','Done'],['507','In progress'],['3,160','Pending'],['116','Flats hold']].map((x,i)=>`<div style="background:rgba(255,255,255,.06);padding:9px;border-radius:9px"><b style="font-size:18px;color:${i==3?'#ff7b7b':'#fff'};display:block">${x[0]}</b>${x[1]}</div>`).join('')}</div></div>
+<div class="r">${G.map(g=>`<div class="rw" style="border-left:4px solid ${D[g].col}">${ring(D[g].p,D[g].col,80,undefined,'#10131b')}<div><h3 style="color:${D[g].col}">${g}</h3><small>${D[g].done} done · ${D[g].pend} pending</small></div>${vb(g,70)}<div style="text-align:right"><div class="flag" style="font-size:13px;margin-bottom:6px">⚑ ${D[g].hold} flats</div><span class="btn" style="background:${D[g].col};color:#111">Open →</span></div></div>`).join('')}</div></div>`]);
+
+// 3
+frames.push(['Light Executive','Clean white/cream look, navy + gold — print aur projector ke liye',`<div class="f f3"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11px;letter-spacing:.2em;color:#B8863B;font-weight:800">HOMELAND GROUP · REGALIA</div><div style="font-size:26px;font-weight:800">Works Progress Control Room</div></div><div class="logo" style="background:#1F3A5F;color:#E2B85F">HL</div></div>
+<div class="strip"><div style="display:flex;align-items:center;gap:14px">${ring(41.8,'#E2B85F',84,'rgba(255,255,255,.2)','#1F3A5F')}<div><div style="font-size:11px;letter-spacing:.15em;opacity:.7">OVERALL</div><b style="font-size:16px">Management</b></div></div><div class="kp"><b>2,774</b><span>Done</span></div><div class="kp"><b>507</b><span>In progress</span></div><div class="kp"><b>3,160</b><span>Pending</span></div><div class="kp"><b style="color:#ff9d9d">116</b><span>Flats on hold</span></div></div>
+<div class="cols">${G.map(g=>{const c=D[g].col2==='#1e5fa8'?'#1e5fa8':g==='MEP'?'#B8863B':'#7a45c0';return `<div class="cd" style="--c:${c}"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="color:${c}">${g}</h3><b style="font-size:26px;color:${c}">${D[g].p}%</b></div><div class="bar"><i style="width:${D[g].p}%"></i></div><table>${D[g].tw.filter(t=>g!=='Facade'||t[0]==='Other').slice(0,5).map(t=>`<tr><td>${t[0]}</td><td style="width:80px"><div class="bar"><i style="width:${t[1]}%"></i></div></td><td align="right">${t[1]}%</td><td align="right" style="color:#c0392b;font-weight:800">${t[2]?'⚑'+t[2]:''}</td></tr>`).join('')}</table><div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center"><span style="color:#c0392b;font-weight:800;font-size:13px">⚑ ${D[g].hold} flats hold</span><span class="btn" style="background:${c};color:#fff">Open →</span></div></div>`}).join('')}</div></div>`]);
+
+// 4
+frames.push(['Hero + 3 Cards','Upar bada Management hero, neeche teen compact cards',`<div class="f f4"><div class="hero">${ring(41.8,'#E2B85F',150,'rgba(255,255,255,.1)','#1a1710')}<div><div style="font-size:11px;letter-spacing:.2em;color:#E2B85F">MANAGEMENT VIEW</div><div style="font-size:30px;font-weight:800;margin:4px 0 8px">Overall completion</div><div style="display:flex;gap:18px;font-size:12px;color:#8b93a7">${[['2,774','Done'],['507','In progress'],['3,160','Pending'],['116','Flats hold']].map((x,i)=>`<div><b style="font-size:22px;color:${i==3?'#ff7b7b':'#fff'};display:block">${x[0]}</b>${x[1]}</div>`).join('')}</div></div><div class="gl">${G.map(g=>`<div><span style="color:${D[g].col}">${g}</span><div class="pb"><i style="width:${D[g].p}%;background:${D[g].col}"></i></div><span>${D[g].p}%</span></div>`).join('')}</div></div>
+<div class="cds">${G.map(g=>`<div class="cd" style="border-top:3px solid ${D[g].col}"><div style="display:flex;justify-content:space-between"><b style="font-size:18px;letter-spacing:.06em;color:${D[g].col}">${g}</b><b style="font-size:20px">${D[g].p}%</b></div>${vb(g,110)}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto"><span class="flag" style="font-size:12px">⚑ ${D[g].hold} flats on hold</span><span class="btn" style="background:${D[g].col};color:#111;padding:5px 11px">Open →</span></div></div>`).join('')}</div></div>`]);
+
+// 5
+frames.push(['Bento Grid','Alag-alag size ke tiles — modern app jaisa',`<div class="f f5">
+<div class="t" style="grid-area:m;background:linear-gradient(135deg,#2b2210,#171922)"><h3>MANAGEMENT · OVERALL</h3><div class="big" style="font-size:96px;color:#E2B85F;margin-top:6px">41.8<small style="font-size:40px">%</small></div><div style="display:flex;gap:18px;margin-top:auto;font-size:12px;color:#8b93a7">${[['2,774','Done'],['507','WIP'],['3,160','Pending']].map(x=>`<div><b style="font-size:20px;color:#fff;display:block">${x[0]}</b>${x[1]}</div>`).join('')}</div></div>
+${[['a','MEP'],['b','Facade'],['c','Interior']].map(([a,g])=>`<div class="t" style="grid-area:${a};background:linear-gradient(160deg,${D[g].col2}55,#171922)"><h3 style="color:${D[g].col}">${g.toUpperCase()}</h3><div class="big" style="color:${D[g].col}">${D[g].p}<small style="font-size:22px">%</small></div>${a==='a'||a==='c'?vb(g,a==='a'?150:90,'#cfd5e6'):''}<div class="flag" style="margin-top:auto;font-size:12px">⚑ ${D[g].hold} flats hold</div></div>`).join('')}
+<div class="t" style="grid-area:h;background:#2a1315"><h3 style="color:#ff9d9d">FLATS ON HOLD</h3><div class="big flag">116</div></div>
+<div class="t" style="grid-area:t"><h3>TOWER-WISE HOLD · ALL GROUPS</h3><div class="vb" style="height:80px;margin-top:6px">${['T1','T2','T3','T4','T5','T6','Other'].map((n,i)=>{const v=[22,20,20,12,9,8,25][i];return `<div><u>⚑${v}</u><i style="height:${v*3}%;background:#ff7b7b"></i><s>${n}</s></div>`}).join('')}</div></div></div>`]);
+
+// 6
+frames.push(['Glass Aurora','Gradient glow background + frosted glass cards',`<div class="f f6"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11px;letter-spacing:.2em;color:#c9b8ff">HOMELAND · REGALIA</div><div style="font-size:28px;font-weight:800">Works Progress</div></div><div class="g" style="padding:10px 18px;display:flex;gap:20px;font-size:12px;color:#d8d2f0">${[['2,774','Done'],['507','WIP'],['3,160','Pending'],['116','Hold']].map((x,i)=>`<div><b style="font-size:20px;color:${i==3?'#ff9d9d':'#fff'};display:block">${x[0]}</b>${x[1]}</div>`).join('')}</div></div>
+<div class="cds" style="grid-template-rows:1fr"><div class="g cd" style="order:0;border-color:#E2B85F66">${ring(41,'#E2B85F',110,'rgba(255,255,255,.15)','#1a1230')}<b style="font-size:20px;letter-spacing:.08em">MEP</b>${vb('MEP',100,'#d8d2f0')}<span class="flag" style="font-size:12px">⚑ 69 flats hold</span></div>
+<div class="g cd" style="background:rgba(255,255,255,.14)">${ring(41.8,'#fff',140,'rgba(255,255,255,.15)','#2a1d55')}<b style="font-size:20px;letter-spacing:.08em">MANAGEMENT</b><div style="font-size:12px;color:#d8d2f0">All three departments combined</div><span class="btn" style="background:#fff;color:#2a1d55;margin-top:auto">View summary</span></div>
+<div class="g cd" style="border-color:#5AA9FF66">${ring(61,'#5AA9FF',110,'rgba(255,255,255,.15)','#1a1230')}<b style="font-size:20px;letter-spacing:.08em">FACADE</b>${vb('Facade',100,'#d8d2f0')}<span class="flag" style="font-size:12px">⚑ 6 flats hold</span></div></div>
+<div class="g" style="padding:12px 18px;display:flex;align-items:center;gap:18px"><b style="color:${D.Interior.col};letter-spacing:.08em">INTERIOR</b>${ring(43,D.Interior.col,52,'rgba(255,255,255,.15)','#2a1d55')}<div style="flex:1;height:54px">${vb('Interior',54,'#d8d2f0')}</div><span class="flag">⚑ 41</span></div></div>`]);
+
+// 7
+frames.push(['Blueprint Drawing','Engineering drawing jaisa — grid, dimension lines, dashed bars',`<div class="f f7"><div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font-size:11px;letter-spacing:.25em;color:#6fb7ff">DWG NO. HL-REGALIA / WORKS-PROGRESS / REV 12</div><div style="font-size:28px;font-weight:800;color:#fff;letter-spacing:.04em">WORKS PROGRESS CONTROL ROOM</div></div><div style="border:1.5px solid #6fb7ff;padding:6px 12px;font-size:11px;letter-spacing:.14em">SCALE 1:1 · LIVE</div></div>
+<div class="bx" data-t="MANAGEMENT" style="display:flex;gap:26px;align-items:center">${ring(41.8,'#6fb7ff',92,'rgba(111,183,255,.2)','#0b2a4a','#fff')}${[['2,774','DONE'],['507','IN PROGRESS'],['3,160','PENDING'],['116','FLATS HOLD']].map((x,i)=>`<div style="border-left:1px dashed #6fb7ff;padding-left:14px"><b style="font-size:26px;color:${i==3?'#ffb0b0':'#fff'};display:block">${x[0]}</b><span style="font-size:10px;letter-spacing:.16em">${x[1]}</span></div>`).join('')}</div>
+<div class="cds">${G.map((g,i)=>`<div class="bx" data-t="${['A','B','C'][i]} · ${g.toUpperCase()}"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:30px;color:#fff">${D[g].p}%</b><span class="btn" style="border:1.5px solid #6fb7ff;color:#6fb7ff;padding:4px 10px;border-radius:0">OPEN →</span></div>${D[g].tw.filter(t=>g!=='Facade'||t[0]==='Other').slice(0,5).map(t=>`<div class="ln"><span>${t[0]}</span><i style="width:${t[1]}%"></i><span>${t[1]}%</span><span style="color:#ffb0b0;font-weight:800">${t[2]?'⚑'+t[2]:''}</span></div>`).join('')}<div style="margin-top:8px;font-size:11px;color:#ffb0b0;letter-spacing:.1em">⚑ ${D[g].hold} FLATS ON HOLD</div></div>`).join('')}</div></div>`]);
+
+// 8
+const heat=p=>p>=55?'#1f7a4d':p>=45?'#4c8a3a':p>=35?'#a07d1c':p>=25?'#b25a1d':'#a3322e';
+frames.push(['Heatmap Matrix','Department × Tower grid — kaunsa tower kahan peeche hai ek nazar mein',`<div class="f f8"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11px;letter-spacing:.2em;color:#E2B85F">HOMELAND · REGALIA</div><div style="font-size:26px;font-weight:800">Progress heatmap</div></div><div style="display:flex;gap:22px;font-size:12px;color:#8b93a7;align-items:center">${ring(41.8,'#E2B85F',64,undefined,'#0d1017','#fff',17)}<div><b style="font-size:20px;color:#fff;display:block">2,774 / 6,441</b>done / total</div><div><b style="font-size:20px;color:#ff7b7b;display:block">116</b>flats hold</div></div></div>
+<div class="mx"><div class="hd"></div>${['T1','T2','T3','T4','T5','T6','Other'].map(t=>`<div class="hd">${t}</div>`).join('')}
+${G.map(g=>`<div class="rn" style="color:${D[g].col}">${g}<span style="font-size:11px;color:#8b93a7;font-weight:600">${D[g].p}% · ⚑${D[g].hold}</span></div>`+D[g].tw.map(t=>t[1]?`<div class="cell" style="background:${heat(t[1])}">${t[1]}%<small>${t[2]?'⚑ '+t[2]:'—'}</small></div>`:`<div style="background:#161a22;color:#4a5160;font-size:12px">n/a</div>`).join('')).join('')}</div>
+<div style="display:flex;gap:14px;font-size:11px;color:#8b93a7;align-items:center">Colour = completion: ${[['<25','#a3322e'],['25–35','#b25a1d'],['35–45','#a07d1c'],['45–55','#4c8a3a'],['55+','#1f7a4d']].map(x=>`<span><i style="display:inline-block;width:10px;height:10px;background:${x[1]};border-radius:3px;margin-right:5px"></i>${x[0]}</span>`).join('')}<span style="margin-left:auto">Row pe click → us department ka dashboard</span></div></div>`]);
+
+// 9
+frames.push(['Ledger Table','Minimal, text-heavy rows — management reports jaisa',`<div class="f f9"><div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px"><div><div style="font-size:11px;letter-spacing:.2em;color:#E2B85F">HOMELAND GROUP · REGALIA</div><div style="font-size:28px;font-weight:800">Works Progress</div></div><div style="font-size:12px;color:#6f7686">Updated 02 Dec 2026 · 28/28 sheets live</div></div>
+<div class="th"><span>DEPARTMENT</span><span>PROGRESS</span><span>%</span><span>DONE</span><span>IN PROGRESS</span><span>PENDING</span><span>HOLD</span><span></span></div>
+${G.map(g=>`<div class="tr"><h3 style="color:${D[g].col}">${g}</h3><div class="pb"><i style="width:${D[g].p}%;background:${D[g].col}"></i></div><b>${D[g].p}%</b><span>${D[g].done.toLocaleString()}</span><span>${D[g].wip}</span><span>${D[g].pend.toLocaleString()}</span><span class="flag">⚑ ${D[g].hold}</span><span style="color:${D[g].col};font-weight:800;text-align:right">Open →</span></div>`).join('')}
+<div class="tr tot"><h3>TOTAL</h3><div class="pb"><i style="width:41.8%;background:#E2B85F"></i></div><b style="color:#E2B85F">41.8%</b><span>2,774</span><span>507</span><span>3,160</span><span class="flag">⚑ 116</span><span></span></div>
+<div style="margin-top:12px;font-size:12px;color:#8b93a7">Tower-wise hold (all groups): ${[['T1',22],['T2',20],['T3',20],['T4',12],['T5',9],['T6',8],['Other',25]].map(x=>`<b style="color:#fff;margin-left:12px">${x[0]}</b> <span class="flag">${x[1]}</span>`).join('')}</div></div>`]);
+
+// 10
+frames.push(['Typographic Poster','Bade numbers, bold type, cream paper — presentation / TV screen ke liye',`<div class="f f10"><div class="L"><div><div style="font-size:12px;font-weight:800;letter-spacing:.2em">HOMELAND GROUP · REGALIA — WORKS PROGRESS</div><div style="font-size:15px;margin-top:4px;color:#5c5546">Management view · all departments</div></div><div><div class="num">41.8<small>%</small></div><div style="font-size:16px;font-weight:700;margin-top:10px">complete · 2,774 done · 507 in progress · 3,160 pending</div></div><div style="font-size:30px;font-weight:900;color:#b3261e;letter-spacing:-.02em">⚑ 116 flats on hold</div></div>
+<div class="R">${G.map(g=>{const c=g==='MEP'?'#9a6b0c':g==='Facade'?'#1c5fb0':'#7a3fc0';return `<div class="gr" style="--c:${c}"><h3>${g}</h3><div class="p">${D[g].p}%</div><div class="sm"><span>${D[g].done.toLocaleString()} done</span><span style="color:#b3261e">⚑ ${D[g].hold} hold</span><span style="margin-left:auto;font-weight:800">OPEN →</span></div></div>`}).join('')}</div></div>`]);
+
+
+// 11
+frames.push(['Admin Sidebar','SaaS admin jaisa — left icon rail, KPI row, teen cards',`<div class="f f11"><div class="rail"><div class="logo" style="background:#E2B85F;color:#111">HL</div><i class="on">⌂</i><i>M</i><i>F</i><i>I</i><i>⚑</i></div><div class="mn"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11px;letter-spacing:.18em;color:#E2B85F">HOMELAND · REGALIA</div><b style="font-size:24px">Works Progress Control Room</b></div><div style="background:#171b24;border:1px solid #20252f;border-radius:20px;padding:6px 14px;font-size:11px;color:#8b93a7">● LIVE · 28/28 sheets</div></div>
+<div class="kp">${[['Overall','41.8%','#E2B85F'],['Done','2,774','#fff'],['Pending','3,160','#fff'],['Flats on hold','116','#ff7b7b']].map(x=>`<div>${x[0]}<b style="color:${x[2]}">${x[1]}</b></div>`).join('')}</div>
+<div class="cds">${G.map(g=>`<div class="cd" style="border-top:3px solid ${D[g].col}"><div style="display:flex;align-items:center;gap:12px">${ring(D[g].p,D[g].col,64,undefined,'#171b24',undefined,17)}<div><b style="font-size:18px;letter-spacing:.05em">${g}</b><div style="font-size:11px;color:#ff7b7b;font-weight:800">⚑ ${D[g].hold} flats hold</div></div></div><table>${D[g].tw.filter(t=>g!=='Facade'||t[0]==='Other').slice(0,5).map(t=>`<tr><td>${t[0]}</td><td align="right">${t[1]}%</td><td align="right" class="flag">${t[2]?'⚑'+t[2]:''}</td></tr>`).join('')}</table><span class="btn" style="background:${D[g].col};color:#111;margin-top:auto;text-align:center">Open ${g} →</span></div>`).join('')}</div></div></div>`]);
+
+// 12
+const rt=(p,c,sz,th)=>`<div style="width:${sz}px;height:${sz}px;left:${(400-sz)/2}px;top:${(400-sz)/2}px;background:conic-gradient(${c} ${p*3.6}deg,rgba(255,255,255,.08) 0);-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - ${th}px),#000 calc(100% - ${th-1}px),#000 calc(100% - 1px),transparent 100%);mask:radial-gradient(circle closest-side,transparent calc(100% - ${th}px),#000 calc(100% - ${th-1}px),#000 calc(100% - 1px),transparent 100%)"></div>`;
+frames.push(['Concentric Rings','Teen concentric rings ek bade chart mein, beech mein Management %',`<div class="f f12"><div class="side">${['MEP','Facade'].map(g=>`<div class="it" style="--c:${D[g].col}"><span style="letter-spacing:.14em;color:${D[g].col};font-weight:800">${g.toUpperCase()}</span><b>${D[g].p}%</b>${D[g].done} done · <span class="flag">⚑ ${D[g].hold} hold</span></div>`).join('')}</div>
+<div class="cc">${rt(41,D.MEP.col,400,26)}${rt(61,D.Facade.col,330,26)}${rt(43,D.Interior.col,260,26)}<div style="left:100px;top:100px;width:200px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:11px;letter-spacing:.2em;color:#8b93a7">MANAGEMENT</div><div style="font-size:50px;font-weight:900">41.8<small style="font-size:22px">%</small></div><div class="flag" style="font-size:13px">⚑ 116 flats hold</div></div></div>
+<div class="side"><div class="it" style="--c:${D.Interior.col}"><span style="letter-spacing:.14em;color:${D.Interior.col};font-weight:800">INTERIOR</span><b>43%</b>963 done · <span class="flag">⚑ 41 hold</span></div><div class="it" style="--c:#fff"><span style="letter-spacing:.14em;font-weight:800">OUTER → INNER</span><div style="margin-top:4px;color:#cfd5e6">MEP · Facade · Interior</div></div></div></div>`]);
+
+// 13
+const hs=[70,92,60,84,66,78,40];
+frames.push(['Tower Skyline','Har tower ek building — progress ke hisaab se bhari hui, upar hold flats',`<div class="f f13"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div><div style="font-size:11px;letter-spacing:.2em;color:#E2B85F">HOMELAND · REGALIA</div><div style="font-size:24px;font-weight:800">Tower skyline</div></div><div style="display:flex;gap:22px;align-items:center;font-size:12px;color:#8b93a7">${ring(41.8,'#E2B85F',58,undefined,'#0e1424','#fff',15)}<div><b style="font-size:19px;color:#ff7b7b;display:block">116</b>flats hold</div></div></div>
+${G.map(g=>`<div class="rowx"><div style="align-self:center"><b style="font-size:20px;letter-spacing:.06em;color:${D[g].col}">${g}</b><div style="font-size:26px;font-weight:900">${D[g].p}%</div></div><div class="sk">${D[g].tw.filter(t=>g!=='Facade'||t[0]==='Other').map((t,i)=>`<div class="bd" style="--c:${D[g].col};height:${t[0]==='Other'?38:hs[i]}%"><u>${t[2]?'⚑'+t[2]:''}</u><i style="height:${Math.max(4,t[1])}%"></i><s>${t[0]}</s></div>`).join('')}</div><div style="align-self:center;text-align:right"><span class="flag" style="font-size:13px">⚑ ${D[g].hold}</span><br><span class="btn" style="background:${D[g].col};color:#111;padding:4px 10px;margin-top:6px">Open →</span></div></div>`).join('')}</div>`]);
+
+// 14
+frames.push(['Kanban Status','Done / In progress / Pending / Hold ke columns — har department ka count',`<div class="f f14"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11px;letter-spacing:.2em;color:#E2B85F">HOMELAND · REGALIA</div><b style="font-size:24px">Work status board</b></div><div style="font-size:13px;color:#8b93a7">Management overall <b style="color:#E2B85F;font-size:22px;margin-left:8px">41.8%</b></div></div>
+<div class="cols">${[['DONE','#3ecf8e','done',2774],['IN PROGRESS','#5AA9FF','wip',507],['PENDING','#8b93a7','pend',3160],['HOLD (FLATS)','#ff7b7b','hold',116]].map(c=>`<div class="col" style="--c:${c[1]}"><h4>${c[0]}<b>${c[3].toLocaleString()}</b></h4>${G.map(g=>`<div class="kc" style="--g:${D[g].col}"><span style="color:${D[g].col};font-weight:800;letter-spacing:.08em;font-size:11px">${g.toUpperCase()}</span><b>${D[g][c[2]].toLocaleString()}</b></div>`).join('')}</div>`).join('')}</div></div>`]);
+
+// 15
+frames.push(['Soft Neumorphic','Soft embossed / pressed look — halka grey, premium feel',`<div class="f f15"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11px;letter-spacing:.2em;color:#B8863B;font-weight:800">HOMELAND · REGALIA</div><div style="font-size:26px;font-weight:800">Works Progress</div></div><div class="nm" style="padding:10px 22px;display:flex;gap:22px;font-size:11px;color:#6b7589">${[['2,774','Done'],['507','WIP'],['3,160','Pending'],['116','Hold']].map((x,i)=>`<div><b style="font-size:19px;color:${i==3?'#c0392b':'#2b3445'};display:block">${x[0]}</b>${x[1]}</div>`).join('')}</div></div>
+<div class="cds">${G.map(g=>{const c=g==='MEP'?'#B8863B':g==='Facade'?'#2f6fd0':'#8a4fd6';return `<div class="nm cd"><b style="letter-spacing:.1em;color:${c};font-size:17px">${g.toUpperCase()}</b><div class="in" style="padding:14px">${ring(D[g].p,c,118,'#d3d8e0','#e4e8ee','#2b3445')}</div><div style="width:100%;display:grid;gap:5px;font-size:11px;font-weight:700">${D[g].tw.filter(t=>g!=='Facade'||t[0]==='Other').slice(0,4).map(t=>`<div style="display:grid;grid-template-columns:36px 1fr 34px 30px;gap:6px;align-items:center"><span>${t[0]}</span><div style="height:6px;border-radius:3px;background:#d3d8e0;overflow:hidden"><i style="display:block;height:100%;width:${t[1]}%;background:${c}"></i></div><span>${t[1]}%</span><span style="color:#c0392b">${t[2]?'⚑'+t[2]:''}</span></div>`).join('')}</div><div style="margin-top:auto;font-size:12px;font-weight:800;color:#c0392b">⚑ ${D[g].hold} flats hold</div></div>`}).join('')}</div></div>`]);
+
+// 16
+const seg=(p)=>`<div class="seg">${Array.from({length:20},(_,i)=>`<i class="${i<Math.round(p/5)?'o':''}"></i>`).join('')}</div>`;
+frames.push(['Terminal HUD','Green-on-black control-room / radar screen look',`<div class="f f16"><div class="hb" style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:10px;letter-spacing:.3em;opacity:.7">HOMELAND-REGALIA // SYS.ONLINE</div><div style="font-size:26px;font-weight:800;letter-spacing:.08em">WORKS PROGRESS CONTROL ROOM</div></div><div style="text-align:right"><div style="font-size:44px;font-weight:900;line-height:1">41.8%</div><div style="font-size:11px;letter-spacing:.2em">OVERALL // <span style="color:#ff6b6b">⚑ 116 HOLD</span></div></div></div>
+<div class="cds">${G.map((g,i)=>`<div class="hb"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:22px;letter-spacing:.14em">${g.toUpperCase()}</b><b style="font-size:26px">${D[g].p}%</b></div>${seg(D[g].p)}<div style="margin:10px 0 4px;font-size:10px;letter-spacing:.2em;opacity:.7">TOWER-WISE</div>${D[g].tw.filter(t=>g!=='Facade'||t[0]==='Other').slice(0,5).map(t=>`<div class="tl"><span>${t[0]}</span>${seg(t[1])}<span>${t[1]}%</span><span style="color:#ff6b6b">${t[2]?'⚑'+t[2]:''}</span></div>`).join('')}<div style="margin-top:8px;font-size:11px;color:#ff6b6b;letter-spacing:.1em">⚑ ${D[g].hold} FLATS ON HOLD</div><div style="margin-top:6px;font-size:12px;letter-spacing:.2em">&gt; OPEN_${g.toUpperCase()}</div></div>`).join('')}</div></div>`]);
+
+// 17
+const topH=g=>D[g].tw.filter(t=>t[2]).sort((a,b)=>b[2]-a[2]).slice(0,2).map(t=>t[0]);
+frames.push(['Editorial Report','Akhbaar/magazine jaisa — numbers ke saath ek line ki story',`<div class="f f17"><div class="hl"><div><div style="font-size:11px;letter-spacing:.24em;font-weight:800">HOMELAND GROUP · REGALIA</div><div style="font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.05">Where the work stands today</div></div><div style="text-align:right;font-size:12px;font-weight:700">Wed, 2 December 2026<br>Overall <span style="font-size:30px;font-weight:900">41.8%</span></div></div>
+<div class="cds">${G.map(g=>`<div class="cd"><div style="font-size:12px;font-weight:800;letter-spacing:.2em">${g.toUpperCase()}</div><div class="n">${D[g].p}<small style="font-size:26px">%</small></div><p>${g} is <b>${D[g].p}% complete</b> with ${D[g].done.toLocaleString()} points done and ${D[g].pend.toLocaleString()} pending. <span style="color:#b3261e;font-weight:800">${D[g].hold} flats</span> are on hold${topH(g).length?', mostly in '+topH(g).join(' and '):''}.</p><div style="margin-top:auto;font-size:12px;font-weight:900;border-top:1px solid #161616;padding-top:8px">OPEN ${g.toUpperCase()} →</div></div>`).join('')}</div>
+<div style="border-top:4px double #161616;padding-top:8px;font-size:12px;font-weight:700;display:flex;justify-content:space-between"><span>2,774 done · 507 in progress · 3,160 pending</span><span style="color:#b3261e">⚑ 116 flats on hold across all departments</span></div></div>`]);
+
+// 18
+frames.push(['Four Big Tiles','Kiosk / TV style — chaar bade flat colour tiles, giant %',`<div class="f f18"><div class="q" style="background:#14161c;color:#fff;border:2px solid #E2B85F"><h3 style="color:#E2B85F">MANAGEMENT</h3><div class="gn">41.8<small>%</small></div><div class="ft"><span>2,774 done · 507 WIP · 3,160 pending</span><span class="flag">⚑ 116</span></div></div>
+${G.map(g=>{const bgc={MEP:'#E2B85F',Facade:'#2f7fe0',Interior:'#8a4fd6'}[g],fc=g==='MEP'?'#1a1304':'#fff';return `<div class="q" style="background:${bgc};color:${fc}"><h3>${g.toUpperCase()}</h3><div class="gn">${D[g].p}<small>%</small></div><div class="ft"><span>${D[g].done.toLocaleString()} done · ${D[g].pend.toLocaleString()} pending</span><span style="font-weight:900">⚑ ${D[g].hold} hold · OPEN →</span></div></div>`}).join('')}</div>`]);
+
+// 19
+frames.push(['Race Lanes','Har department ek lane — marker % par, tower dots lane ke neeche',`<div class="f f19"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11px;letter-spacing:.2em;color:#7cf0a6">HOMELAND · REGALIA</div><b style="font-size:24px">Progress race to 100%</b></div><div style="font-size:12px;color:#9fb0a5"><span class="flag" style="font-size:18px">⚑ 116</span> flats on hold</div></div>
+${[['MANAGEMENT',41.8,'#E2B85F',[],116],...G.map(g=>[g.toUpperCase(),D[g].p,D[g].col,D[g].tw.filter(t=>t[1]&&(g!=='Facade'||t[0]==='Other')),D[g].hold])].map(l=>`<div class="ln"><div style="font-weight:900;letter-spacing:.08em;color:${l[2]};font-size:15px">${l[0]}</div><div class="tr"><div class="fl" style="width:${l[1]}%;background:${l[2]}55"></div>${l[3].map((t,j)=>`<span class="dt" style="left:${t[1]}%;${j%2?'top:-15px;bottom:auto':''}">${t[0]}</span>`).join('')}<div class="mk" style="left:${l[1]}%;background:${l[2]}">${Math.round(l[1])}</div></div><div style="text-align:right;font-size:12px;font-weight:800" class="flag">⚑ ${l[4]}</div></div>`).join('')}
+<div class="sc"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>`]);
+
+// 20
+frames.push(['Colour Panels','Teen full-height colour panels, Management floating pill upar',`<div class="f f20"><div class="mg"><div class="ring" style="width:46px;height:46px;background:conic-gradient(#E2B85F ${41.8*3.6}deg,rgba(255,255,255,.15) 0)"><i style="background:#0d0f14"></i><b style="font-size:12px">42%</b></div><div><div style="font-size:10px;letter-spacing:.18em;color:#E2B85F;font-weight:800">MANAGEMENT</div><b style="font-size:13px">2,774 done · <span class="flag">116 hold</span></b></div></div>
+${G.map(g=>{const grad={MEP:'linear-gradient(170deg,#b8862f,#4a3410)',Facade:'linear-gradient(170deg,#2f7fe0,#0d2c57)',Interior:'linear-gradient(170deg,#9a5ce8,#2f1559)'}[g];return `<div class="pn" style="background:${grad}"><h2>${g.toUpperCase()}</h2><div class="bg">${D[g].p}%</div><div style="font-size:12px;opacity:.85;margin-bottom:8px">${D[g].done.toLocaleString()} done · ${D[g].pend.toLocaleString()} pending</div>${D[g].tw.filter(t=>g!=='Facade'||t[0]==='Other').slice(0,6).map(t=>`<div class="tw"><span>${t[0]}</span><div><i style="width:${t[1]}%"></i></div><span>${t[1]}%</span><span style="color:#ffd0d0">${t[2]?'⚑'+t[2]:''}</span></div>`).join('')}<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px;color:#ffd0d0">⚑ ${D[g].hold} flats hold</b><span class="btn" style="background:#fff;color:#111">Open →</span></div></div>`}).join('')}</div>`]);
+
+document.getElementById('out').innerHTML=frames.map((f,i)=>`<div class="wrapf">${lab(i+1,f[0],f[1])}${f[2]}</div>`).join('');
+</script></body></html>

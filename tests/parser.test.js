@@ -64,4 +64,21 @@ const td={};wb2.SheetNames.forEach(s=>td[s]=XLSX.utils.sheet_to_json(wb2.Sheets[
 const out=P.parseSource({disc:'Plumbing',name:'Test'},td);
 ok(out.items.length===28&&out.tabs.filter(t=>!t.ok).length===1,'source-level: '+out.items.length);
 ok(out.items[0].loc==='Tower 2'&&out.items[0].part==='Flats');
+
+/* ---- flat-wise hold counting (FLAT + Areas layout, and "Area Name = flat id" layout) ---- */
+{
+  const T=true, hd=['FLOOR','FLAT','Contractor Name','Areas','Cutout','Block filling','PCC'], rows=[hd];
+  const add=(f,fn,areas,vals)=>areas.forEach((a,i)=>rows.push([f,fn,'Pradeep',a,...vals[i]]));
+  add('1st Floor','12',['Toilet-01','Toilet-02'],[[T,T,T],[T,T,T]]);
+  add('5th Floor','52',['Toilet-01','Toilet-02','Kitchen'],[[T,'HOLD','HOLD'],[T,'HOID','HOLD'],[T,T,T]]);
+  add('6th Floor','62',['Toilet-01','Toilet-02'],[[T,'HOLD','HOLD'],[T,'HOLD','HOLD']]);
+  const o=P.parseSource({disc:'Plumbing',name:'Pradeep'},{'T-01':rows});
+  const fh=new Set(o.items.filter(i=>i.state==='hold').map(i=>i.flat));
+  ok(fh.size===2 && fh.has('52') && fh.has('62'),'FLAT+Areas layout: 2 flats on hold (not 5 toilets), HOID typo counted');
+  ok(o.items.find(i=>i.flat==='52').unit==='52 · Toilet-01','unit label = flat · area');
+  const r1=[['Record #','Area Name','Flat Type','Floor conducting','Final Testing'],[8,'T01/52','Hold',T,'Hold'],[9,'T01/62','Hold',T,'Hold'],[7,'T01/12',T,T,T]];
+  const o1=P.parseSource({disc:'Electrical',name:'Bijliwala'},{'T-01':r1});
+  const h1=new Set(o1.items.filter(i=>i.state==='hold').map(i=>i.flat));
+  ok(h1.size===2 && h1.has('T01/52') && h1.has('T01/62'),'Area Name = flat id layout: 2 flats on hold');
+}
 console.log('all',n,'assertions passed');

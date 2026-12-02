@@ -11,16 +11,16 @@
   const MONTH = '(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*';
   const RX = {
     pct: /^(\d{1,3}(?:\.\d+)?)\s*%$/,
-    done: /^(done|complete[d]?|ok|okay|yes|y|✓|✔|✅|finished|installed|tested|handed ?over|fixed|laid|cleared|passed|approved|received|available|completed ok|done ok|dn)$/i,
+    done: /^(true|checked|done|complete[d]?|ok|okay|yes|y|✓|✔|✅|finished|installed|tested|handed ?over|fixed|laid|cleared|passed|approved|received|available|completed ok|done ok|dn)$/i,
     na: /^(na|n\/a|n\.a\.?|not applicable|not req(uired)?|nr|n\/r|--+|-|—|–)$/i,
-    pending: /^(pending|pndg|not ?started|not ?done|not ?yet|nil|no|n|x|✗|✘|❌|todo|to do|balance|bal|open|yet to start|ytd|ns)$/i,
-    hold: /\b(hold|on hold|stuck|blocked|obstruct\w*|clash\w*|issue\w*|awaiting|waiting|no access|rework|snag\w*|not allowed|stopped)\b/i,
+    pending: /^(false|unchecked|pending|pndg|not ?started|not ?done|not ?yet|nil|no|n|x|✗|✘|❌|todo|to do|balance|bal|open|yet to start|ytd|ns)$/i,
+    hold: /\b(hold|ho[il]d|on hold|stuck|blocked|obstruct\w*|clash\w*|issue\w*|awaiting|waiting|no access|rework|snag\w*|not allowed|stopped)\b/i,
     wip: /\b(wip|in ?progress|on ?going|ongoing|partial\w*|started|half)\b/i,
     dateNum: /^\d{1,2}[\/\-.]\d{1,2}([\/\-.]\d{2,4})?$/,
     dateTxt: new RegExp('^\\d{1,2}[ \\-.]' + MONTH + '([ \\-.,]+\\d{2,4})?$', 'i'),
     dateTxt2: new RegExp('^' + MONTH + '[ \\-.]\\d{1,2}([ \\-.,]+\\d{2,4})?$', 'i'),
     remarkHdr: /(remark|comment|note|reason|hold ?up|issue|observation)/i,
-    skipHdr: /^(total|grand total|%|progress|completion|completed %|summary|overall|sr\.? ?no|s\.? ?no|sl\.? ?no|serial|no\.?)$/i,
+    skipHdr: /^(total|grand total|%|progress|completion|completed %|summary|overall|sr\.? ?no|s\.? ?no|sl\.? ?no|so\.? ?no|serial|no\.?|(start|end|finish|finished|completion|final|target|handover) ?dates?|start|end|finish|duration|timelines?|concern|scope|vendor|contractor( name)?|flat ?e? ?type|issues?)$/i,
     skipRow: /^(total|grand total|summary|progress|completion|overall|%|average|avg)/i,
     unitish: /(flat|floor|\bfl\b|unit|apt|lobb|looby|basement|tower|\bt-?\d|\b\d{3,4}\b|^g\b|\bg\+|terrace|stilt|podium|shaft|zone|\bb-?\d|room|villa|block|level|\bl-?\d)/i
   };
@@ -35,6 +35,7 @@
     if (RX.na.test(s)) return 'na';
     if (RX.pending.test(s)) return 'pending';
     if (s.length <= 32 && RX.hold.test(s)) return 'hold';
+    if (s.length <= 32 && /\b(pending|need\w*\s*att\w*)\b/i.test(s)) return 'pending';
     if (RX.dateNum.test(s) || RX.dateTxt.test(s) || RX.dateTxt2.test(s)) return (opts && opts.dateIsDone) ? 'done' : 'wip';
     if (s.length <= 32 && RX.wip.test(s)) return 'wip';
     return null;
@@ -44,7 +45,7 @@
   function inferLoc(tabName, def) {
     const n = norm(tabName);
     let loc = null, m;
-    if ((m = n.match(/(?:tower|twr|\bt)[\s\-_]*0?(\d)/i))) loc = 'Tower ' + m[1];
+    if ((m = n.match(/(?:tower|twr|(?<![a-z])t)[\s\-_]*0?(\d)/i))) loc = 'Tower ' + m[1];
     else if (/club/i.test(n)) loc = 'Club Area';
     else if (/wtp/i.test(n)) loc = 'WTP';
     else if (/stp/i.test(n)) loc = 'STP';
@@ -102,7 +103,17 @@
     let firstStatusCol = nC;
     for (let c = 0; c < nC; c++) if (keepCol[c]) { firstStatusCol = c; break; }
 
+    // header-aware identity columns: "FLAT" (flat number) and "Areas" (toilet / kitchen ...) -> unit = flat, so a flat is counted once
+    let flatCol = -1, areaCol = -1;
+    for (let c = 0; c < firstStatusCol; c++) {
+      const hs = []; for (let r = firstDataRow - 1; r >= 0 && hs.length < 2; r--) if (g[r][c] && !cls[r][c]) hs.push(g[r][c]);
+      const h = (hs[0] || '').trim();
+      if (flatCol < 0 && /^flat(\s*(no\.?|number|#))?$/i.test(h)) flatCol = c;
+      else if (areaCol < 0 && /^(areas?|sub[\s-]?areas?)$/i.test(h)) areaCol = c;
+    }
+    const rowFlat = r => flatCol >= 0 && g[r][flatCol] ? g[r][flatCol] : '';
     const rowLabel = r => {
+      if (flatCol >= 0 && g[r][flatCol]) return [g[r][flatCol], areaCol >= 0 ? g[r][areaCol] : ''].filter(Boolean).join(' · ');
       const parts = [];
       for (let c = 0; c < firstStatusCol; c++) if (g[r][c] && !cls[r][c]) parts.push(g[r][c]);
       if (parts.length > 1 && /^\d{1,3}$/.test(parts[0])) parts.shift();
@@ -148,7 +159,9 @@
     const rowSc = unitScore(dataRows.map(x => x.label));
     const colSc = unitScore(stageCols.map(x => x.label));
     let rowsAreUnits;
-    if (rowSc !== colSc) rowsAreUnits = rowSc > colSc;
+    if (opts.rowsAreUnits === true || opts.rowsAreUnits === false) rowsAreUnits = opts.rowsAreUnits;
+    else if (flatCol >= 0) rowsAreUnits = true;                    // an explicit FLAT column: rows are flats / areas, columns are work stages
+    else if (rowSc !== colSc) rowsAreUnits = rowSc > colSc;
     else rowsAreUnits = new Set(dataRows.map(x => x.label)).size >= new Set(stageCols.map(x => x.label)).size;
 
     const items = [];
@@ -163,7 +176,9 @@
         const unit = rowsAreUnits ? R.label : C.label;
         const stage = rowsAreUnits ? C.label : R.label;
         if (!unit && !stage) return;
-        items.push({ unit: unit || '(unlabelled)', stage: stage || '(unlabelled)', state: st });
+        const it = { unit: unit || '(unlabelled)', stage: stage || '(unlabelled)', state: st };
+        if (rowsAreUnits) { const f = rowFlat(R.r); if (f) it.flat = f; }
+        items.push(it);
       });
     });
 
@@ -177,24 +192,77 @@
   }
 
   /* ---------- parse a whole workbook (object: tabName -> aoa) ---------- */
+  /* "list" layout: one row per work item and a single column headed Status (plus optional dates / concern / remarks).
+     Returns null when the tab is not of that kind, so the normal matrix parser handles it. */
+  function parseList(aoa, opts) {
+    const g = (aoa || []).map(r => (r || []).map(norm));
+    const nR = g.length; if (nR < 3) return null;
+    let hr = -1, sc = -1;
+    for (let r = 0; r < Math.min(nR, 8) && hr < 0; r++) {
+      const cs = []; g[r].forEach((v, c) => { if (/^status$/i.test(v)) cs.push(c); });
+      if (cs.length === 1) { hr = r; sc = cs[0]; }
+    }
+    if (hr < 0) return null;
+    const hdr = g[hr], nC = Math.max.apply(null, g.map(r => r.length));
+    const cnt = c => { let n = 0; for (let r = hr + 1; r < nR; r++) if (classify(g[r][c], opts)) n++; return n; };
+    if (cnt(sc) < 2) return null;
+    for (let c = 0; c < nC; c++) {                                  // another real stage column -> it is a matrix, not a list
+      if (c === sc) continue; const h = hdr[c] || '';
+      if (RX.skipHdr.test(h) || RX.remarkHdr.test(h)) continue;
+      if (cnt(c) >= 3 && !/^(start|end|finish|duration)/i.test(h)) return null;
+    }
+    let wc = -1;
+    for (let c = 0; c < nC && wc < 0; c++) if (c !== sc && /(work|scope|activit|item|descri|particular|schedule|steps?)/i.test(hdr[c] || '')) wc = c;
+    if (wc < 0) for (let c = 0; c < nC && wc < 0; c++) if (c !== sc && hdr[c] && !RX.skipHdr.test(hdr[c])) wc = c;
+    if (wc < 0) return null;
+    let rc = -1; for (let c = 0; c < nC; c++) if (/remark|comment|issue/i.test(hdr[c] || '')) rc = c;
+    const items = [], remarks = [], blank = !(opts && opts.blankIsPending === false);
+    for (let r = hr + 1; r < nR; r++) {
+      const label = g[r][wc]; if (!label || RX.skipRow.test(label)) continue;
+      const raw = g[r][sc]; let st = classify(raw, opts);
+      if (!st) st = raw ? 'wip' : (blank ? 'pending' : null);
+      if (!st) continue;
+      items.push({ unit: '(list)', stage: label, state: st });
+      if (rc >= 0 && g[r][rc] && !RX.na.test(g[r][rc])) remarks.push({ unit: label, text: g[r][rc] });
+    }
+    if (!items.length) return null;
+    return { items, remarks, meta: { rows: items.length, cols: 1, rowsAreUnits: false } };
+  }
+
   function parseSource(src, tabsData, opts) {
     opts = opts || {};
     const out = { items: [], remarks: [], tabs: [] };
+    const skip = (src.skipTabs || []).map(x => String(x).trim().toLowerCase());
     Object.keys(tabsData).forEach(tab => {
-      const { loc, part } = inferLoc(tab, src.locDefault);
-      const dateIsDone = /dates?\b/i.test(tab);
-      const r = parseTab(tabsData[tab], Object.assign({}, opts, { dateIsDone }));
+      if (skip.indexOf(tab.trim().toLowerCase()) >= 0) return;
+      const li = inferLoc(tab, src.locDefault);
+      const loc = li.loc, part = li.part || (src.partFromTab ? norm(tab) : '');
+      const dateIsDone = /dates?\b/i.test(tab) || !!src.datesAreDone;
+      const popts = Object.assign({}, opts, { dateIsDone });
+      if (typeof src.rowsAreUnits === 'boolean') popts.rowsAreUnits = src.rowsAreUnits;
+      const r = (src.noList ? null : parseList(tabsData[tab], popts)) || parseTab(tabsData[tab], popts);
       if (r.unparsed) { out.tabs.push({ tab, ok: false, reason: r.reason, loc, part }); return; }
-      r.items.forEach(i => out.items.push({
-        disc: src.disc, contractor: src.name, tab, loc, part, unit: i.unit, stage: i.stage, state: i.state
-      }));
+      r.items.forEach(i => {
+        let L = loc, stg = i.stage;
+        if (src.towerInStage && stg.indexOf(' › ') > 0) {   // header like "T-01 › Brick work": tower on top, work stage below
+          const parts = stg.split(' › '), pre = parts[0].trim(); stg = parts.slice(1).join(' › ');
+          const m = /^t(?:ower)?[-\s]*0*(\d+)$/i.exec(pre);
+          L = m ? 'Tower ' + m[1] : pre;
+        }
+        let P2 = part, U = (src.unitFromTab || i.unit === '(list)') ? norm(tab) : i.unit;
+        if (src.towerFromUnit) {                                   // unit like "T-1" / "Upper basement · T-01" : tower is in the unit label
+          const m = /(^|[^a-z])t(?:ower)?[-\s]*0*(\d)(?!\d)/i.exec(i.unit);
+          if (m) { L = 'Tower ' + m[2]; P2 = norm(tab); U = norm(i.unit.replace(m[0].slice(m[1].length), '').replace(/[\s·\-–|]+$/, '').replace(/^[\s·\-–|]+/, '')) || norm(tab); }
+        }
+        out.items.push({ disc: src.disc, contractor: src.name, tab, loc: L, part: P2, unit: U, flat: i.flat || U, stage: stg, state: i.state });
+      });
       r.remarks.forEach(i => out.remarks.push({ disc: src.disc, contractor: src.name, tab, loc, part, unit: i.unit, text: i.text }));
       out.tabs.push({ tab, ok: true, n: r.items.length, loc, part, rowsAreUnits: r.meta.rowsAreUnits, dateIsDone });
     });
     return out;
   }
 
-  const api = { classify, parseTab, parseSource, inferLoc, norm };
+  const api = { classify, parseTab, parseList, parseSource, inferLoc, norm };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MEP = api;
 })(typeof window !== 'undefined' ? window : globalThis);
