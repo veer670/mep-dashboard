@@ -13,7 +13,7 @@ body{margin:0;font:14px/1.45 "Segoe UI",system-ui,Arial,sans-serif;background:va
 
 :root{--side:#0E2240;--bg:#EDF1F7}
 body{background:var(--bg)}
-.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
 aside.side{background:linear-gradient(180deg,#0E2240,#14335C);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:auto}
 .brand{display:flex;gap:11px;align-items:center;padding:4px 6px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
 .logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#D9A44C,#B8863B);display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
@@ -754,6 +754,40 @@ body.t-Interior .tile:hover,body.t-Interior .card:hover{box-shadow:0 0 0 1px rgb
 .hx-ico{width:clamp(44px,7vh,64px)!important;height:clamp(44px,7vh,64px)!important}
 .hx-go{font-size:clamp(12px,1.8vh,16px)!important;padding:clamp(8px,1.4vh,13px) clamp(18px,2.4vw,34px)!important}
 
+.fb{display:inline-flex;width:70px;height:7px;border-radius:4px;overflow:hidden;background:#2d2012;vertical-align:middle;margin-right:8px}.fb i{display:block;height:100%}
+table.flt td{vertical-align:top}.fchips{max-width:420px}.fchips .chip{margin:0 4px 4px 0;display:inline-block}.frem{max-width:240px;font-size:12px;color:#d7c9ad}
+table.flt thead th{position:sticky;top:0;z-index:2}
+table.flt .chip{background:rgba(138,148,166,.14);border:1px solid #8A94A6;color:#c0c8d6}
+table.flt .chip.done{background:rgba(47,179,107,.18);border-color:#2FB36B;color:#86e6ae}
+table.flt .chip.wip{background:rgba(240,179,35,.18);border-color:#F0B323;color:#ffd36b}
+table.flt .chip.hold{background:rgba(229,84,75,.2);border-color:#E5544B;color:#ff9f97}
+.fgc{margin-bottom:4px}.fcn{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#B5A58B;margin-bottom:2px}
+
+/* AREA CARDS */
+.acards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:16px 0}
+.acard{cursor:pointer;border-radius:16px;padding:20px 22px;background:linear-gradient(160deg,rgba(60,44,24,.92),rgba(30,22,12,.92));border:1px solid rgba(214,170,98,.45);color:#f3e6c9;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .2s,box-shadow .2s,border-color .2s}
+.acard:hover{transform:translateY(-4px);border-color:#E3B25E;box-shadow:0 14px 32px rgba(0,0,0,.4)}
+.acard .ah{display:flex;align-items:center;gap:14px;margin-bottom:14px}.acard .ah h3{margin:0;font-size:22px;color:#fff}.acard .ah .note{color:#d7c9ad}
+.acard .ah em{margin-left:auto;font-style:normal;font-size:30px;font-weight:800;color:#E3B25E}
+.acard .as{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0;font-size:13px;color:#d7c9ad}.acard .as b{color:#fff}.acard .as .hd2 b{color:#ff8a80}
+.acard .go{margin-top:6px;font-weight:700;color:#E3B25E;font-size:13px}
+table.twt tbody tr.trow{cursor:pointer}table.twt tbody tr.trow:hover{background:rgba(227,178,94,.12)}.go2{color:#E3B25E;font-weight:700}
+
+/* one-row stage chips */
+html body table.flt td.fchips{max-width:none!important;white-space:nowrap}
+html body table.flt .fgc{display:flex;flex-wrap:nowrap;gap:5px;margin:0 0 4px}
+html body table.flt .fchips .chip{display:inline-block;flex:none;margin:0!important;white-space:nowrap;font-size:11px;padding:3px 9px}
+html body table.flt .fcn{flex:none;white-space:nowrap}
+html body #v-flat .tw{overflow-x:auto}
+
+/* stage-wise multi-column */
+html body table.flt th.sh{white-space:normal;min-width:74px;max-width:100px;overflow-wrap:anywhere;hyphens:auto;text-align:center;font-size:10.5px;line-height:1.25;vertical-align:bottom}
+html body table.flt td.sc{text-align:center;padding:8px 4px}
+.sg{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:13px;font-weight:800;border:1px solid #8A94A6;color:#c0c8d6;background:rgba(138,148,166,.14)}
+.sg.done{background:rgba(47,179,107,.22);border-color:#2FB36B;color:#86e6ae}.sg.wip{background:rgba(240,179,35,.22);border-color:#F0B323;color:#ffd36b}.sg.hold{background:rgba(229,84,75,.25);border-color:#E5544B;color:#ff9b94}.sg.na{border-color:transparent;background:none;color:#7d745f}
+html body table.flt td.stk{position:sticky;left:0;z-index:1;background:#2a2014}
+html body table.flt th:first-child{position:sticky;left:0;z-index:3}
+html body table.flt td.frem{min-width:200px}
 </style>
 </head>
 <body>
@@ -815,6 +849,9 @@ body.t-Interior .tile:hover,body.t-Interior .card:hover{box-shadow:0 0 0 1px rgb
 
   <!-- ===== WORK POINTS ===== -->
   <section class="view" id="v-dept"><div id="deptOut"></div></section>
+  <section class="view" id="v-area"><div id="areaOut"></div></section>
+  <section class="view" id="v-twr"><div id="twrOut"></div></section>
+  <section class="view" id="v-flat"><div id="flatOut"></div></section>
 
   <!-- ===== WORK POINTS ===== -->
   <section class="view" id="v-wp">
@@ -1176,7 +1213,7 @@ function renderSummary(){
     return `<div class="card dcard" data-disc="${esc(d)}" style="--ac:${ac}"><div class="dh"><span class="bd big" style="background:${ac}22;color:${ac}">${ic(d,24)}</span><div><div class="dt">${esc(d)}</div><div class="dsub">${cons} contractor${cons==1?'':'s'} · ${locs} location${locs==1?'':'s'}</div></div><span class="dnum">0${ix+1}</span></div>
       <div class="dd">${DDESC[d]||''}</div><div class="ill">${ILL[d]||''}</div>${barHtml(t)}
       <div class="dstat"><b>${pct(t.pct)}</b> complete <span>${num(t.pending)} pending · ${num(t.hold)} hold</span></div>
-      <div class="dbtn"><button class="gbtn" data-act="wp">Open work points ↗</button><button class="gbtn dk" data-go="hold">Hold-ups</button></div></div>`;
+      <div class="dbtn"><button class="gbtn" data-act="wp">Flats / Lobbies ›</button><button class="gbtn dk" data-go="hold">Hold-ups</button></div></div>`;
   }).join('');
   // hero banner
   $('#bhT').textContent=CFG.PROJECT+' — '+GRP+' works progress';
@@ -1212,7 +1249,7 @@ function renderSky(all,target,o){
 
 /* ---- department drill-down ---- */
 let DEPT={d:'',loc:''};
-function openDept(d,loc){DEPT={d:d,loc:loc||''};renderDept();goView('dept');$('#pageTitle').textContent=d+' — tower-wise details';}
+function openDept(d,loc){openArea(d);}
 function renderDept(){
   const d=DEPT.d, out=$('#deptOut'); if(!d){out.innerHTML='';return;}
   const all=ITEMS().filter(i=>i.disc===d), T=tally(all), ac=DCOL[d]||'#1F3A5F';
@@ -1249,18 +1286,107 @@ function renderDept(){
      <div class="sumtxt">${sumtxt}</div>
      <div class="cnts"><div><b>${num(T.done)}</b>Done</div><div><b>${num(T.wip)}</b>In progress</div><div><b>${num(T.hold)}</b>On hold</div><div><b>${num(T.pending)}</b>Pending</div><div><b>${num(T.total)}</b>Total</div></div></div>
      <div class="big">${pct(T.pct)}<small>complete</small></div></div>
-   <h2>Tower-wise skyline <span class="note" style="text-transform:none;letter-spacing:0;font-weight:400">each building fills up as ${esc(d)} work completes · click to select</span></h2>
+   <h2>Tower-wise skyline <span class="note" style="text-transform:none;letter-spacing:0;font-weight:400">each building fills up as ${esc(d)} work completes · click a tower for its flat-wise report</span></h2>
    <div class="card sky" id="deptSky"></div>
-   <h2>Tower-wise progress <span class="note" style="text-transform:none;letter-spacing:0;font-weight:400">click a tower to see what is pending there</span></h2>
+   <h2>Tower-wise progress <span class="note" style="text-transform:none;letter-spacing:0;font-weight:400">click a tower to open its flat-wise report</span></h2>
    <div class="grid towers">${tiles}</div>
    <h2>Stage × tower report (% complete)</h2>
    <div class="tw" style="max-height:none"><table class="heat">${matrix}</table></div>
-   <div class="note">Red = far behind, green = nearly done, dot = stage not applicable in that tower. Click a cell to focus that tower.</div>
+   <div class="note">Red = far behind, green = nearly done, dot = stage not applicable in that tower. Click a cell to open that tower’s flat-wise report.</div>
    <h2>${esc(selName)} — what is pending <button class="gbtn" style="flex:none;padding:6px 12px;font-size:12px" data-dwp="1">Open in Work Points ↗</button></h2>
    <div class="cols2b"><div class="card"><b>Stage-wise progress</b><div class="note">Bar: green done · yellow in progress · red hold · grey pending. Stages with most open work first.</div>${stRows||'<div class="note">Nothing to show.</div>'}</div>
    <div class="card"><b>Flats / areas still open</b> <span class="note">(${num(units.length)} total, most pending first)</span><div style="max-height:560px;overflow:auto;margin-top:6px">${uRows||'<div class="note">Nothing pending — all clear.</div>'}</div>${units.length>40?`<div class="note">Showing 40 of ${num(units.length)} — use “Open in Work Points” for the full list.</div>`:''}</div></div>`;
   renderSky(all,'#deptSky',{attr:'data-dloc',dm:false});
 }
+
+
+/* ---- discipline -> Flats / Lobbies -> towers -> area table ---- */
+function areaType(i){
+  if(/lobb|looby/i.test((i.part||'')+' '+(i.tab||'')+' '+(i.unit||'')+' '+(i.loc||'')))return 'Lobbies';
+  if(/^Tower\s*\d/i.test(i.loc||''))return 'Flats';
+  return 'Other';
+}
+const ATYPE={Flats:{ic:'building',sub:'Tower-wise flat work',one:'flat'},Lobbies:{ic:'layers',sub:'Tower-wise lobby work',one:'lobby'},Other:{ic:'layers',sub:'Basement, pump room, club & common areas',one:'area'}};
+let AREA={d:'',type:'Flats'};
+function openArea(d){AREA={d:d,type:'Flats'};renderArea();goView('area');$('#pageTitle').textContent=d+' — choose area';}
+function renderArea(){
+  const d=AREA.d,out=$('#areaOut');if(!d){out.innerHTML='';return;}
+  const all=ITEMS().filter(i=>i.disc===d),T=tally(all),ac=DCOL[d]||'#1F3A5F';
+  const types=['Flats','Lobbies','Other'].map(k=>({k,l:all.filter(i=>areaType(i)===k)})).filter(x=>x.k!=='Other'||x.l.length);
+  const cards=types.map(x=>{const t=tally(x.l),L=groupBy(x.l,i=>i.loc),units=new Set(x.l.map(i=>i.loc+'|'+(i.part||'')+'|'+(i.flat||i.unit))).size;
+    return `<div class="acard" data-atype="${x.k}" style="--ac:${ac}"><div class="ah"><span class="bd" style="background:${ac}22;color:${ac}">${ic(ATYPE[x.k].ic,28)}</span><div><h3>${x.k}</h3><div class="note">${ATYPE[x.k].sub}</div></div><em>${t.total?pct(t.pct):'–'}</em></div>${barHtml(t)}
+     <div class="as"><span><b>${num(L.size)}</b> ${x.k==='Other'?(L.size==1?'area':'areas'):(L.size==1?'tower':'towers')}</span><span><b>${num(units)}</b> ${x.k==='Flats'?'flats':x.k==='Lobbies'?'lobbies':'units'}</span><span><b>${num(t.done)}</b>/${num(t.total)} done</span><span><b>${num(t.pending+t.wip)}</b> pending</span>${t.hold?`<span class="hd2"><b>${num(t.hold)}</b> on hold</span>`:''}</div><div class="go">View tower-wise status →</div></div>`;}).join('');
+  out.innerHTML=`<button class="back" data-back="1">← Back to Management Summary</button>
+   <div class="card dhero" style="--ac:${ac}"><div><div class="tt"><span class="bd" style="background:${ac}22;color:${ac}">${ic(d,30)}</span><div><h3>${esc(d)}</h3><div class="dsub">Select Flats or Lobbies to see tower-wise status</div></div></div>
+    <div class="cnts"><div><b>${num(T.done)}</b>Done</div><div><b>${num(T.wip)}</b>In progress</div><div><b>${num(T.hold)}</b>On hold</div><div><b>${num(T.pending)}</b>Pending</div><div><b>${num(T.total)}</b>Total</div></div></div>
+    <div class="big">${pct(T.pct)}<small>complete</small></div></div>
+   <div class="acards">${cards||'<div class="note">No work points loaded for this department yet.</div>'}</div>`;
+}
+function openTowers(d,type){AREA={d:d,type:type};renderTowers();goView('twr');$('#pageTitle').textContent=d+' — '+type+' · tower-wise status';}
+function renderTowers(){
+  const d=AREA.d,ty=AREA.type,out=$('#twrOut');if(!d){out.innerHTML='';return;}
+  const all=ITEMS().filter(i=>i.disc===d&&areaType(i)===ty),T=tally(all),ac=DCOL[d]||'#1F3A5F';
+  const L=groupBy(all,i=>i.loc),keys=[...L.keys()].sort(locSort);
+  const rows=keys.map(k=>{const l=L.get(k),t=tally(l),u=[...groupBy(l,i=>(i.part||'')+'|'+(i.flat||i.unit)).values()].map(g=>{const x=tally(g);return x.hold?'hold':(x.total&&x.done===x.total)?'done':(x.done||x.wip)?'wip':'none';}),
+      c=z=>u.filter(v=>v===z).length,n=u.length,fd=c('done'),
+      st=c('hold')?'hold':(n&&fd===n)?'done':(fd||c('wip'))?'wip':'none',tt=t.total||1,
+      bar=[['#2FB36B',t.done],['#F0B323',t.wip],['#E5544B',t.hold],['#8A94A6',t.pending]].map(x=>`<i style="width:${x[1]/tt*100}%;background:${x[0]}"></i>`).join('');
+    return `<tr class="trow" data-tloc="${esc(k)}"><td><b>${esc(k)}</b><div class="note">${esc([...new Set(l.map(i=>i.contractor))].join(', '))}</div></td><td class="c"><b>${num(n)}</b></td><td class="c" style="color:#86e6ae"><b>${num(fd)}</b></td><td class="c" style="color:#ffb86b"><b>${num(n-fd)}</b></td><td class="c">${num(c('wip'))}</td><td class="c">${num(c('none'))}</td><td class="c">${num(c('hold'))}</td><td><span class="fb">${bar}</span><b>${t.total?pct(t.pct):'–'}</b></td><td><span class="chip ${FST[st][1]}">${FST[st][0]}</span></td><td class="c"><span class="go2">Open ›</span></td></tr>`;}).join('');
+  const un=(ty==='Flats'?'Flats':ty==='Lobbies'?'Lobbies':'Units');
+  out.innerHTML=`<button class="back" data-backarea="1">← Back to ${esc(d)} · Flats / Lobbies</button>
+   <div class="card dhero" style="--ac:${ac}"><div><div class="tt"><span class="bd" style="background:${ac}22;color:${ac}">${ic(d,30)}</span><div><h3>${esc(d)} — ${esc(ty)}</h3><div class="dsub">Tower-wise status · ${num(keys.length)} ${ty==='Other'?'areas':'towers'}</div></div></div>
+    <div class="cnts"><div><b>${num(T.done)}</b>Done</div><div><b>${num(T.wip)}</b>In progress</div><div><b>${num(T.hold)}</b>On hold</div><div><b>${num(T.pending)}</b>Pending</div><div><b>${num(T.total)}</b>Total</div></div></div>
+    <div class="big">${pct(T.pct)}<small>complete</small></div></div>
+   <h2>Tower-wise status <span class="note" style="text-transform:none;letter-spacing:0;font-weight:400">click a tower to see its ${ty.toLowerCase()} in detail</span></h2>
+   <div class="tw" style="max-height:none"><table class="flt twt"><thead><tr><th>Tower / area</th><th class="c">Total ${un}</th><th class="c">Done</th><th class="c">Pending</th><th class="c">of which in progress</th><th class="c">Not started</th><th class="c">On hold</th><th>Work progress</th><th>Status</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="11" class="note" style="padding:18px">No data.</td></tr>'}</tbody></table></div>
+   <div class="note">Bar: green done · yellow in progress · red hold · grey pending.</div>`;
+}
+
+/* ---- flat-wise report (disc -> tower -> flats) ---- */
+let FLAT={d:'',loc:'',q:'',st:'',type:'Flats'};
+function openFlats(d,loc,type){FLAT={d:d,loc:loc,q:'',st:'',type:type||AREA.type||'Flats'};renderFlats();goView('flat');$('#pageTitle').textContent=d+' — '+loc+' · '+FLAT.type.toLowerCase()+' report';}
+function flatGroups(){
+  const its=ITEMS().filter(i=>i.disc===FLAT.d&&i.loc===FLAT.loc&&areaType(i)===FLAT.type),m=new Map();
+  its.forEach(i=>{const u=i.flat||i.unit,k=(i.part||'')+'|'+u;if(!m.has(k))m.set(k,{part:i.part||'',unit:u,items:[]});m.get(k).items.push(i);});
+  const rem=(DATA.remarks||[]).filter(r=>r.disc===FLAT.d&&r.loc===FLAT.loc);
+  return [...m.values()].map(g=>{
+    const live=g.items.filter(i=>i.state!=='na'),t=tally(g.items);
+    let st='none';if(t.hold)st='hold';else if(t.total&&t.done===t.total)st='done';else if(t.wip||t.done)st='wip';
+    g.t=t;g.st=st;g.cons=[...new Set(g.items.map(i=>i.contractor))];g.tabs=[...new Set(g.items.map(i=>i.tab))];
+    g.rem=rem.filter(r=>String(r.unit).replace(/\s+/g,'').toLowerCase()===String(g.unit).replace(/\s+/g,'').toLowerCase()).map(r=>r.text);
+    return g;
+  }).sort((a,b)=>String(a.part).localeCompare(String(b.part),undefined,{numeric:true})||String(a.unit).localeCompare(String(b.unit),undefined,{numeric:true}));
+}
+const FST={done:['Completed','done'],wip:['In progress','wip'],hold:['On hold','hold'],none:['Not started','pending']};
+function stageCols(G){const m=new Map();G.forEach(g=>g.items.forEach(i=>{if(!m.has(i.stage))m.set(i.stage,m.size);}));return [...m.keys()];}
+const SGL={done:['✓','done'],wip:['●','wip'],hold:['!','hold'],pending:['○','pending'],na:['–','na']};
+function flatRowsHtml(G){
+  const q=FLAT.q.trim().toLowerCase(),f=FLAT.st,cols=stageCols(G);
+  const rows=G.filter(g=>(!f||g.st===f)&&(!q||(g.unit+' '+g.part+' '+g.cons.join(' ')+' '+g.items.map(i=>i.stage).join(' ')+' '+g.rem.join(' ')).toLowerCase().includes(q)));
+  if(!rows.length)return '<tr><td colspan="'+(6+cols.length)+'" class="note" style="padding:18px">No flats match this filter.</td></tr>';
+  return rows.map(g=>{
+    const t=g.t,tt=t.total||1,bar=[['#2FB36B',t.done],['#F0B323',t.wip],['#E5544B',t.hold],['#8A94A6',t.pending]].map(x=>`<i style="width:${x[1]/tt*100}%;background:${x[0]}"></i>`).join('');
+    const sm=new Map();g.items.forEach(i=>{const o=sm.get(i.stage);if(!o||(o==='na'))sm.set(i.stage,i.state);else if(i.state==='hold')sm.set(i.stage,'hold');else if(i.state==='pending'&&o==='done')sm.set(i.stage,'wip');});
+    const cells=cols.map(c=>{const st=sm.get(c);if(!st)return '<td class="sc"><span class="sg na">·</span></td>';const x=SGL[st]||SGL.na;return `<td class="sc"><span class="sg ${x[1]}" title="${esc(c)} — ${esc(st==='wip'?'in progress':st)}">${x[0]}</span></td>`;}).join('');
+    return `<tr><td class="stk"><b>${esc(g.unit)}</b>${g.part?`<div class="note">${esc(g.part)}</div>`:''}</td><td>${esc(g.cons.join(', '))}<div class="note">${esc(g.tabs.join(', '))}</div></td><td><span class="fb">${bar}</span><b>${t.total?pct(t.pct):'–'}</b></td><td class="c">${num(t.done)}/${num(t.total)}</td><td><span class="chip ${FST[g.st][1]}">${FST[g.st][0]}</span></td>${cells}<td class="frem">${g.rem.length?g.rem.map(x=>esc(x)).join('<br>'):'<span class="note">–</span>'}</td></tr>`;
+  }).join('');
+}
+function renderFlats(){
+  const out=$('#flatOut');if(!FLAT.d){out.innerHTML='';return;}
+  const G=flatGroups(),T=tally(ITEMS().filter(i=>i.disc===FLAT.d&&i.loc===FLAT.loc&&areaType(i)===FLAT.type)),ac=DCOL[FLAT.d]||'#1F3A5F';
+  const c=k=>G.filter(g=>g.st===k).length;
+  out.innerHTML=`<button class="back" data-backdept="1">← Back to ${esc(FLAT.d)} · ${esc(FLAT.type)} · tower-wise status</button>
+   <div class="card dhero" style="--ac:${ac}"><div><div class="tt"><span class="bd" style="background:${ac}22;color:${ac}">${ic(FLAT.d,30)}</span><div><h3>${esc(FLAT.d)} — ${esc(FLAT.loc)}</h3><div class="dsub">${esc(FLAT.type)} report · ${num(G.length)} ${FLAT.type==='Lobbies'?'lobb'+(G.length==1?'y':'ies'):FLAT.type==='Flats'?'flat'+(G.length==1?'':'s'):'area'+(G.length==1?'':'s')}</div></div></div>
+    <div class="cnts"><div><b>${num(G.length)}</b>Flats</div><div><b>${num(c('done'))}</b>Completed</div><div><b>${num(c('wip'))}</b>In progress</div><div><b>${num(c('none'))}</b>Not started</div><div><b>${num(c('hold'))}</b>On hold</div></div></div>
+    <div class="big">${pct(T.pct)}<small>complete</small></div></div>
+   <div class="filters" style="margin:12px 0"><input id="flatQ" placeholder="Search flat, stage, contractor, remark…" style="min-width:260px"><select id="flatS"><option value="">All flats</option><option value="done">Completed</option><option value="wip">In progress</option><option value="none">Not started</option><option value="hold">On hold</option></select><span class="note" id="flatCnt"></span></div>
+   <div class="tw" style="max-height:none"><table class="flt"><thead><tr><th>Flat / unit</th><th>Contractor · sheet</th><th>Progress</th><th class="c">Stages done</th><th>Status</th>${stageCols(G).map(c=>`<th class="sh">${esc(c)}</th>`).join('')}<th>Remarks</th></tr></thead><tbody id="flatRows">${flatRowsHtml(G)}</tbody></table></div>
+   <div class="note">Stage columns: ✓ done · ● in progress · ! hold · ○ pending · · not applicable. Hover a symbol for the stage name.</div>`;
+  $('#flatCnt').textContent='';
+}
+document.addEventListener('input',e=>{
+  if(e.target.id==='flatQ'||e.target.id==='flatS'){FLAT.q=$('#flatQ').value;FLAT.st=$('#flatS').value;$('#flatRows').innerHTML=flatRowsHtml(flatGroups());}
+});
 
 /* ---- work points explorer ---- */
 function fillSel(id,label,vals){
@@ -1422,11 +1548,16 @@ document.addEventListener('click',e=>{
   const go=t.closest('[data-go]'); if(go) return goView(go.dataset.go);
   const tl=t.closest('.tile[data-loc],.bld[data-loc]'); if(tl) return openWP({loc:tl.dataset.loc});
   if(t.closest('[data-back]')) return goView('sum');
-  const dl=t.closest('[data-dloc]'); if(dl){DEPT.loc=dl.dataset.dloc;return renderDept();}
+  if(t.closest('[data-backdept]')){renderTowers();goView('twr');$('#pageTitle').textContent=AREA.d+' — '+AREA.type+' · tower-wise status';return;}
+  if(t.closest('[data-backarea]')){renderArea();goView('area');$('#pageTitle').textContent=AREA.d+' — choose area';return;}
+  const ac_=t.closest('[data-atype]'); if(ac_) return openTowers(AREA.d,ac_.dataset.atype);
+  const tr_=t.closest('tr[data-tloc]'); if(tr_) return openFlats(AREA.d,tr_.dataset.tloc,AREA.type);
+  const dl=t.closest('[data-dloc]'); if(dl){const v=dl.dataset.dloc;if(v)return openFlats(DEPT.d,v);DEPT.loc='';return renderDept();}
   if(t.closest('[data-dwp]')) return openWP({disc:DEPT.d,loc:DEPT.loc});
   const ds=t.closest('[data-dstage]'); if(ds) return openWP({disc:DEPT.d,loc:DEPT.loc,stage:ds.dataset.dstage});
-  const dg=t.closest('[data-act=wp]'); if(dg) return openWP({disc:dg.closest('[data-disc]').dataset.disc});
+  const dg=t.closest('[data-act=wp]'); if(dg) return openArea(dg.closest('[data-disc]').dataset.disc);
   const hc=t.closest('td.c[data-disc]'); if(hc) return openDept(hc.dataset.disc,hc.dataset.loc);
+  const dcard=t.closest('.dcard[data-disc]'); if(dcard&&!t.closest('button')) return openDept(dcard.dataset.disc);
   const dc=t.closest('.disc [data-disc]'); if(dc) return openDept(dc.dataset.disc);
   const sg=t.closest('[data-stage]'); if(sg) return openWP({stage:sg.dataset.stage});
   const pr=t.closest('#progT tr[data-con]'); if(pr) return openWP({con:pr.dataset.con,tab:pr.dataset.tab});
