@@ -1605,8 +1605,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeUsers();});
 <script>
 /* login chip: only appears when the login backend exists (Vercel). On localhost the API is absent, so nothing shows. */
 (async()=>{try{
-  const r=await fetch('/api/auth',{credentials:'same-origin'});if(!r.ok)return;const j=await r.json();if(!j.user)return;
-  document.getElementById('uname').textContent=j.user.name;if(j.user.role==='admin'){document.getElementById('uadm').style.display='';document.getElementById('hxUsers').style.display='';document.getElementById('navUsers').style.display='';}
+  const r=await fetch('/api/auth',{credentials:'same-origin'});if(!r.ok){if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){document.getElementById('hxUsers').style.display='';document.getElementById('navUsers').style.display='';}return;}const j=await r.json();if(!j.user)return;
+  document.getElementById('uname').textContent=j.user.name;if(j.user.role==='admin'){document.getElementById('hxUsers').style.display='';document.getElementById('navUsers').style.display='';}
   document.getElementById('uchip').style.display='flex';
   document.getElementById('ulo').onclick=async()=>{await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})});location.href='/login.html';};
 }catch(e){}})();

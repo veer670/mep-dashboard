@@ -21,6 +21,7 @@ input:focus,select:focus{border-color:#E3B25E}select option{color:#000}
 @media(max-width:800px){table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{border-top:1px solid rgba(214,170,98,.3);padding:8px 0}td{border:0}.acts{flex-wrap:wrap}}
 body.emb{padding:14px}body.emb .top{display:none}
 </style></head><body><div class="wrap">
+<div id="lb" style="display:none;margin-bottom:14px;padding:10px 14px;border-radius:10px;background:rgba(240,179,35,.15);border:1px solid #F0B323;color:#ffd36b;font-size:13px">Local preview: this is how the Users page looks. Users here are saved only in this browser and passwords are not stored. The real login and passwords work on the Vercel site.</div>
 <div class="top"><img src="/logo.png" alt=""><h1>Manage users</h1><a class="btn" href="/">← Dashboard</a><button class="btn" id="lo">Sign out</button></div>
 <div class="card"><h2>Add a user</h2>
  <table><thead><tr><th>Name</th><th>User id</th><th>Password</th><th>Role</th><th></th></tr></thead><tbody><tr id="nr">
@@ -34,7 +35,17 @@ body.emb{padding:14px}body.emb .top{display:none}
 <script>
 if(new URLSearchParams(location.search).get('embed'))document.body.classList.add('emb');
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function api(method,body){const r=await fetch('/api/users',{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(r.status===401){location.href='/login.html?next=/users.html';throw new Error('Signed out');}if(!r.ok)throw new Error(j.error||'Failed');return j;}
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+function localApi(method,b){
+  const K='mepUsersLocal',get=()=>{try{const v=JSON.parse(localStorage.getItem(K));if(v&&v.length)return v;}catch(e){}return [{id:1,uid:'admin',name:'Admin',role:'admin'}];},put=v=>localStorage.setItem(K,JSON.stringify(v));
+  let U=get();const err=m=>{throw new Error(m)},okU=s=>/^[a-z0-9._@-]{3,40}$/.test(s);
+  if(method==='GET')return {users:U,me:1};
+  if(method==='POST'){const uid=String(b.uid||'').trim().toLowerCase();if(!okU(uid))err('User id: 3-40 characters, letters/numbers . _ - @ only');if(!String(b.name||'').trim())err('Enter a name');if(String(b.password||'').length<6)err('Password must be at least 6 characters');if(U.some(x=>x.uid===uid))err('That user id already exists');U.push({id:Math.max(0,...U.map(x=>x.id))+1,uid,name:b.name.trim(),role:b.role==='admin'?'admin':'viewer'});put(U);return {};}
+  if(method==='PUT'){const t=U.find(x=>x.id===b.id);if(!t)err('User not found');if(b.uid!=null){const uid=String(b.uid).trim().toLowerCase();if(!okU(uid))err('User id: 3-40 characters, letters/numbers . _ - @ only');if(U.some(x=>x.uid===uid&&x.id!==t.id))err('That user id already exists');t.uid=uid;}if(b.name!=null){if(!String(b.name).trim())err('Enter a name');t.name=b.name.trim();}if(b.role!=null){if(t.role==='admin'&&b.role!=='admin'&&U.filter(x=>x.role==='admin').length<=1)err('Cannot remove the last admin');t.role=b.role;}if(b.password&&String(b.password).length<6)err('Password must be at least 6 characters');put(U);return {};}
+  if(method==='DELETE'){const t=U.find(x=>x.id===b.id);if(!t)err('User not found');if(t.id===1)err('You cannot delete yourself');U=U.filter(x=>x.id!==t.id);put(U);return {};}
+}
+async function api(method,body){if(LOCAL){const probe=await fetch('/api/users',{method:'GET'}).catch(()=>null);if(!probe||probe.status===404||probe.status===405||probe.status===501)return localApi(method,body);}return realApi(method,body);}
+async function realApi(method,body){const r=await fetch('/api/users',{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(r.status===401){location.href='/login.html?next=/users.html';throw new Error('Signed out');}if(!r.ok)throw new Error(j.error||'Failed');return j;}
 function say(el,t,ok){el.textContent=t;el.className='msg '+(ok?'ok':'er');}
 let ME=0;
 async function load(){
@@ -53,5 +64,6 @@ $('#rows').addEventListener('click',async ev=>{
 });
 $('#ad').onclick=async()=>{const m=$('#nm');try{$('#ad').disabled=true;await api('POST',{name:$('#nn').value,uid:$('#nu').value,password:$('#np').value,role:$('#nrl').value});say(m,'User added.',1);['#nn','#nu','#np'].forEach(s=>$(s).value='');await load();}catch(e){say(m,e.message);}$('#ad').disabled=false;};
 $('#lo').onclick=async()=>{await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})});location.href='/login.html';};
+if(LOCAL)fetch('/api/users').then(r=>{if(r.status===404||r.status===405||r.status===501)$('#lb').style.display='block';}).catch(()=>{$('#lb').style.display='block';});
 load();
 </script></body></html>
