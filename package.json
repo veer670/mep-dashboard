@@ -1,0 +1,10 @@
+{
+  "name": "mep-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Homeland Group MEP works progress dashboard with login",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "@vercel/functions": "^2.0.0"
+  }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>Sign in · Homeland MEP Dashboard</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#f3e6c9;background:radial-gradient(1200px 700px at 20% 10%,#3b2a14 0%,#140e07 60%,#0c0804 100%);display:flex;align-items:center;justify-content:center;padding:20px}
+.box{width:100%;max-width:400px;background:linear-gradient(160deg,rgba(60,44,24,.92),rgba(30,22,12,.95));border:1px solid rgba(214,170,98,.45);border-radius:18px;padding:30px 28px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lg{display:flex;align-items:center;gap:12px;margin-bottom:20px}.lg img{width:46px;height:46px;border-radius:10px;background:#000}
+.lg b{display:block;font-size:17px;color:#fff}.lg span{font-size:11px;letter-spacing:.14em;color:#E3B25E;text-transform:uppercase}
+h1{font-size:22px;margin:0 0 4px;color:#fff}p{margin:0 0 18px;color:#d7c9ad;font-size:13px}
+label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#E3B25E;margin:14px 0 6px}
+input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(214,170,98,.4);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:15px;outline:none}
+input:focus{border-color:#E3B25E;box-shadow:0 0 0 3px rgba(227,178,94,.2)}
+.pw{position:relative}.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#E3B25E;font:inherit;font-size:12px;cursor:pointer;padding:6px}
+.go{width:100%;margin-top:22px;padding:13px;border:0;border-radius:10px;background:linear-gradient(180deg,#F1C679,#C8913F);color:#2a1a05;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+.err{min-height:20px;margin-top:12px;color:#ff9b94;font-size:13px}
+</style></head><body>
+<form class="box" id="f" autocomplete="on">
+  <div class="lg"><img src="/logo.png" alt=""><div><b>Homeland Group</b><span>MEP Works Control</span></div></div>
+  <h1>Sign in</h1><p>Enter your user id and password to open the dashboard.</p>
+  <label for="u">User id</label><input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus>
+  <label for="p">Password</label><div class="pw"><input id="p" name="password" type="password" autocomplete="current-password"><button type="button" id="sh">Show</button></div>
+  <button class="go" id="go" type="submit">Sign in</button>
+  <div class="err" id="e" role="alert"></div>
+</form>
+<script>
+const $=s=>document.querySelector(s);
+$('#sh').onclick=()=>{const p=$('#p');p.type=p.type==='password'?'text':'password';$('#sh').textContent=p.type==='password'?'Show':'Hide';};
+$('#f').onsubmit=async ev=>{
+  ev.preventDefault();$('#e').textContent='';$('#go').disabled=true;
+  try{
+    const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:$('#u').value,password:$('#p').value})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){$('#e').textContent=j.error||'Sign in failed';$('#go').disabled=false;return;}
+    const n=new URLSearchParams(location.search).get('next');
+    location.replace(n&&n[0]==='/'&&n[1]!=='/'?n:'/');
+  }catch(e){$('#e').textContent='Cannot reach the server. Try again.';$('#go').disabled=false;}
+};
+</script></body></html>

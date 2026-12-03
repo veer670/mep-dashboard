@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>Manage users · Homeland MEP Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#f3e6c9;background:radial-gradient(1200px 700px at 20% 0%,#3b2a14 0%,#140e07 60%,#0c0804 100%);min-height:100vh;padding:24px}
+.wrap{max-width:1000px;margin:0 auto}.top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.top img{width:42px;height:42px;border-radius:9px;background:#000}.top h1{margin:0;font-size:22px;color:#fff;flex:1}
+a.btn,button{font:inherit;cursor:pointer}
+.btn{display:inline-block;text-decoration:none;color:#E3B25E;border:1px solid rgba(214,170,98,.5);border-radius:9px;padding:8px 14px;font-size:13px;background:rgba(0,0,0,.25)}
+.card{background:linear-gradient(160deg,rgba(60,44,24,.92),rgba(30,22,12,.95));border:1px solid rgba(214,170,98,.4);border-radius:16px;padding:18px;margin-bottom:18px}
+h2{margin:0 0 12px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#E3B25E}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E3B25E;padding:6px 8px}
+td{padding:6px 8px;vertical-align:middle;border-top:1px solid rgba(214,170,98,.15)}
+input,select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid rgba(214,170,98,.4);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:14px;outline:none;min-width:0}
+input:focus,select:focus{border-color:#E3B25E}select option{color:#000}
+.sv,.del,.add{border:0;border-radius:8px;padding:9px 14px;font-weight:700;font-size:13px}
+.sv,.add{background:linear-gradient(180deg,#F1C679,#C8913F);color:#2a1a05}.del{background:rgba(229,84,75,.2);color:#ff9b94;border:1px solid #E5544B}
+.sv:disabled,.add:disabled{opacity:.6}
+.msg{min-height:20px;font-size:13px;margin:6px 0 0}.ok{color:#86e6ae}.er{color:#ff9b94}.note{color:#d7c9ad;font-size:12px;margin-top:10px}
+.acts{white-space:nowrap;display:flex;gap:6px}
+@media(max-width:800px){table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{border-top:1px solid rgba(214,170,98,.3);padding:8px 0}td{border:0}.acts{flex-wrap:wrap}}
+body.emb{padding:14px}body.emb .top{display:none}
+</style></head><body><div class="wrap">
+<div class="top"><img src="/logo.png" alt=""><h1>Manage users</h1><a class="btn" href="/">← Dashboard</a><button class="btn" id="lo">Sign out</button></div>
+<div class="card"><h2>Add a user</h2>
+ <table><thead><tr><th>Name</th><th>User id</th><th>Password</th><th>Role</th><th></th></tr></thead><tbody><tr id="nr">
+  <td><input id="nn" placeholder="Full name"></td><td><input id="nu" placeholder="user id" autocapitalize="none"></td><td><input id="np" type="text" placeholder="min 6 characters" autocomplete="off"></td>
+  <td><select id="nrl"><option value="viewer">Viewer</option><option value="admin">Admin (can manage users)</option></select></td><td><button class="add" id="ad">Add user</button></td></tr></tbody></table>
+ <div class="msg" id="nm"></div></div>
+<div class="card"><h2>Users</h2><table><thead><tr><th>Name</th><th>User id</th><th>New password</th><th>Role</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+ <div class="msg" id="m"></div>
+ <div class="note">Passwords are stored encrypted, so existing ones cannot be viewed. Type a new password in the box and press Save to change it; leave it empty to keep it. A deleted or changed user stays signed in on their device for up to 24 hours.</div></div>
+</div>
+<script>
+if(new URLSearchParams(location.search).get('embed'))document.body.classList.add('emb');
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(method,body){const r=await fetch('/api/users',{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(r.status===401){location.href='/login.html?next=/users.html';throw new Error('Signed out');}if(!r.ok)throw new Error(j.error||'Failed');return j;}
+function say(el,t,ok){el.textContent=t;el.className='msg '+(ok?'ok':'er');}
+let ME=0;
+async function load(){
+  try{const j=await api('GET');ME=j.me;
+   $('#rows').innerHTML=j.users.map(u=>`<tr data-id="${u.id}"><td><input class="n" value="${esc(u.name)}"></td><td><input class="u" value="${esc(u.uid)}" autocapitalize="none"></td><td><input class="p" type="text" placeholder="unchanged" autocomplete="off"></td>
+    <td><select class="r"><option value="viewer"${u.role==='viewer'?' selected':''}>Viewer</option><option value="admin"${u.role==='admin'?' selected':''}>Admin</option></select></td>
+    <td class="acts"><button class="sv">Save</button>${u.id===ME?'':'<button class="del">Delete</button>'}</td></tr>`).join('');
+  }catch(e){document.body.querySelector('.wrap').innerHTML='<div class="card"><h2>'+esc(e.message==='Admin only'?'Admin only':'Error')+'</h2><p>'+esc(e.message)+'</p><a class="btn" href="/">← Dashboard</a></div>';}
+}
+$('#rows').addEventListener('click',async ev=>{
+  const tr=ev.target.closest('tr[data-id]');if(!tr)return;const id=+tr.dataset.id,m=$('#m');
+  try{
+    if(ev.target.classList.contains('sv')){ev.target.disabled=true;await api('PUT',{id,name:tr.querySelector('.n').value,uid:tr.querySelector('.u').value,role:tr.querySelector('.r').value,password:tr.querySelector('.p').value||undefined});say(m,'Saved.',1);await load();}
+    else if(ev.target.classList.contains('del')){if(!confirm('Delete user "'+tr.querySelector('.u').value+'"?'))return;await api('DELETE',{id});say(m,'User deleted.',1);await load();}
+  }catch(e){say(m,e.message);ev.target.disabled=false;}
+});
+$('#ad').onclick=async()=>{const m=$('#nm');try{$('#ad').disabled=true;await api('POST',{name:$('#nn').value,uid:$('#nu').value,password:$('#np').value,role:$('#nrl').value});say(m,'User added.',1);['#nn','#nu','#np'].forEach(s=>$(s).value='');await load();}catch(e){say(m,e.message);}$('#ad').disabled=false;};
+$('#lo').onclick=async()=>{await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})});location.href='/login.html';};
+load();
+</script></body></html>

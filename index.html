@@ -799,6 +799,7 @@ html body table.flt td.frem{min-width:200px}
     <button data-g="MEP" style="--c:#E2B85F"><i></i>MEP</button>
     <button data-g="Facade" style="--c:#7FCBE0"><i></i>Facade</button>
     <button data-g="Interior" style="--c:#EE9272"><i></i>Interior</button>
+    <button id="hxUsers" style="display:none" onclick="openUsers()"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.2a3.2 3.2 0 010 5.6M18 14.8c1.8.7 3 2.4 3 5.2"/></svg>Users</button>
   </nav>
   <div class="hx-sbft"><span id="hxSub">Loading…</span><button id="hxRef">⟳ Refresh</button></div>
 </div>
@@ -824,6 +825,7 @@ html body table.flt td.frem{min-width:200px}
     <a data-v="prog"><i>▤</i>Progress Detail</a>
     <a data-v="hold"><i>⚑</i>Hold-ups &amp; Remarks</a>
     <a data-v="src"><i>⛁</i>Data Sources</a>
+  <a id="navUsers" style="display:none" onclick="openUsers()"><i>👥</i>Users</a>
   </nav>
   <div class="sbtns">
     <button id="bRefresh">⟳ Refresh from Drive</button>
@@ -1580,6 +1582,34 @@ loadCache(); if(DATA.items.length) render();
 refresh();
 timer=setInterval(()=>{if(!document.hidden)refresh();},CFG.REFRESH_SECONDS*1000);
 })();
+</script>
+<style>
+#uchip{position:fixed;left:10px;bottom:104px;width:144px;z-index:60;display:none;flex-direction:column;align-items:stretch;gap:6px;padding:10px;border-radius:14px;text-align:center;background:rgba(20,14,7,.88);border:1px solid rgba(214,170,98,.5);color:#f3e6c9;font-size:12px;backdrop-filter:blur(6px)}
+#uchip b{color:#fff}#uchip a,#uchip button{font:inherit;font-size:12px;font-weight:700;color:#E3B25E;background:none;border:1px solid rgba(214,170,98,.5);border-radius:999px;padding:4px 11px;cursor:pointer;text-decoration:none}
+#uchip a{display:block}#uchip a:hover,#uchip button:hover{background:rgba(227,178,94,.15)}
+</style>
+<style>
+#usrOv{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;background:#120c07}
+#usrOv.on{display:flex}
+#usrOv .ub{display:flex;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(180deg,#4a3718,#241a0c);border-bottom:1px solid rgba(226,184,95,.35);color:#fff;font-weight:700}
+#usrOv .ub span{flex:1}#usrOv .ub button{font:inherit;font-size:13px;font-weight:700;color:#E3B25E;background:none;border:1px solid rgba(214,170,98,.5);border-radius:9px;padding:6px 14px;cursor:pointer}
+#usrOv iframe{flex:1;border:0;width:100%}
+</style>
+<div id="usrOv"><div class="ub"><span>Users — add, edit, delete</span><button onclick="closeUsers()">✕ Close</button></div><iframe id="usrFr" title="Users"></iframe></div>
+<script>
+function openUsers(){const f=document.getElementById('usrFr');f.src='/users.html?embed=1&t='+Date.now();document.getElementById('usrOv').classList.add('on');}
+function closeUsers(){document.getElementById('usrOv').classList.remove('on');document.getElementById('usrFr').src='about:blank';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeUsers();});
+</script>
+<div id="uchip"><span>Signed in: <b id="uname"></b></span><a id="uadm" href="#" onclick="openUsers();return false" style="display:none">Manage users</a><button id="ulo">Sign out</button></div>
+<script>
+/* login chip: only appears when the login backend exists (Vercel). On localhost the API is absent, so nothing shows. */
+(async()=>{try{
+  const r=await fetch('/api/auth',{credentials:'same-origin'});if(!r.ok)return;const j=await r.json();if(!j.user)return;
+  document.getElementById('uname').textContent=j.user.name;if(j.user.role==='admin'){document.getElementById('uadm').style.display='';document.getElementById('hxUsers').style.display='';document.getElementById('navUsers').style.display='';}
+  document.getElementById('uchip').style.display='flex';
+  document.getElementById('ulo').onclick=async()=>{await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})});location.href='/login.html';};
+}catch(e){}})();
 </script>
 </body>
 </html>
