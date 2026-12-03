@@ -20,17 +20,24 @@ input:focus,select:focus{border-color:#E3B25E}select option{color:#000}
 .acts{white-space:nowrap;display:flex;gap:6px}
 @media(max-width:800px){table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{border-top:1px solid rgba(214,170,98,.3);padding:8px 0}td{border:0}.acts{flex-wrap:wrap}}
 body.emb{padding:14px}body.emb .top{display:none}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.hrow h2{margin:0}.cnt{color:#d7c9ad;letter-spacing:0;text-transform:none;font-size:13px;font-weight:500}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-start;justify-content:center;padding:60px 16px;z-index:50;overflow:auto}.mo.on{display:flex}
+.mb{width:100%;max-width:420px;background:linear-gradient(160deg,#4a3718,#241a0c);border:1px solid rgba(214,170,98,.5);border-radius:16px;padding:20px}
+.mb label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#E3B25E;margin:12px 0 6px}.x{background:none;border:0;color:#E3B25E;font-size:18px;cursor:pointer}
+.mb .btn{cursor:pointer;font:inherit}
 </style></head><body><div class="wrap">
 <div id="lb" style="display:none;margin-bottom:14px;padding:10px 14px;border-radius:10px;background:rgba(240,179,35,.15);border:1px solid #F0B323;color:#ffd36b;font-size:13px">Local preview: this is how the Users page looks. Users here are saved only in this browser and passwords are not stored. The real login and passwords work on the Vercel site.</div>
 <div class="top"><img src="/logo.png" alt=""><h1>Manage users</h1><a class="btn" href="/">← Dashboard</a><button class="btn" id="lo">Sign out</button></div>
-<div class="card"><h2>Add a user</h2>
- <table><thead><tr><th>Name</th><th>User id</th><th>Password</th><th>Role</th><th></th></tr></thead><tbody><tr id="nr">
-  <td><input id="nn" placeholder="Full name"></td><td><input id="nu" placeholder="user id" autocapitalize="none"></td><td><input id="np" type="text" placeholder="min 6 characters" autocomplete="off"></td>
-  <td><select id="nrl"><option value="viewer">Viewer</option><option value="admin">Admin (can manage users)</option></select></td><td><button class="add" id="ad">Add user</button></td></tr></tbody></table>
- <div class="msg" id="nm"></div></div>
-<div class="card"><h2>Users</h2><table><thead><tr><th>Name</th><th>User id</th><th>New password</th><th>Role</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<div class="card"><div class="hrow"><h2>Users <span id="cnt" class="cnt"></span></h2><button class="add" id="openAdd">+ Add user</button></div><table><thead><tr><th>Name</th><th>User id</th><th>New password</th><th>Role</th><th></th></tr></thead><tbody id="rows"></tbody></table>
  <div class="msg" id="m"></div>
  <div class="note">Passwords are stored encrypted, so existing ones cannot be viewed. Type a new password in the box and press Save to change it; leave it empty to keep it. A deleted or changed user stays signed in on their device for up to 24 hours.</div></div>
+<div class="mo" id="mo"><div class="mb"><div class="hrow"><h2 style="margin:0">Add a user</h2><button class="x" id="cl" aria-label="Close">✕</button></div>
+ <label for="nn">Name</label><input id="nn" placeholder="Full name">
+ <label for="nu">User id</label><input id="nu" placeholder="user id (letters / numbers)" autocapitalize="none" autocomplete="off">
+ <label for="np">Password</label><input id="np" type="text" placeholder="min 6 characters" autocomplete="off">
+ <label for="nrl">Role</label><select id="nrl"><option value="viewer">Viewer (can only view)</option><option value="admin">Admin (can manage users)</option></select>
+ <div class="msg" id="nm"></div>
+ <div class="acts" style="margin-top:12px"><button class="add" id="ad">Create user</button><button class="btn" id="cn">Cancel</button></div></div></div>
 </div>
 <script>
 if(new URLSearchParams(location.search).get('embed'))document.body.classList.add('emb');
@@ -49,7 +56,7 @@ async function realApi(method,body){const r=await fetch('/api/users',{method,hea
 function say(el,t,ok){el.textContent=t;el.className='msg '+(ok?'ok':'er');}
 let ME=0;
 async function load(){
-  try{const j=await api('GET');ME=j.me;
+  try{const j=await api('GET');ME=j.me;$('#cnt').textContent='('+j.users.length+')';
    $('#rows').innerHTML=j.users.map(u=>`<tr data-id="${u.id}"><td><input class="n" value="${esc(u.name)}"></td><td><input class="u" value="${esc(u.uid)}" autocapitalize="none"></td><td><input class="p" type="text" placeholder="unchanged" autocomplete="off"></td>
     <td><select class="r"><option value="viewer"${u.role==='viewer'?' selected':''}>Viewer</option><option value="admin"${u.role==='admin'?' selected':''}>Admin</option></select></td>
     <td class="acts"><button class="sv">Save</button>${u.id===ME?'':'<button class="del">Delete</button>'}</td></tr>`).join('');
@@ -62,7 +69,9 @@ $('#rows').addEventListener('click',async ev=>{
     else if(ev.target.classList.contains('del')){if(!confirm('Delete user "'+tr.querySelector('.u').value+'"?'))return;await api('DELETE',{id});say(m,'User deleted.',1);await load();}
   }catch(e){say(m,e.message);ev.target.disabled=false;}
 });
-$('#ad').onclick=async()=>{const m=$('#nm');try{$('#ad').disabled=true;await api('POST',{name:$('#nn').value,uid:$('#nu').value,password:$('#np').value,role:$('#nrl').value});say(m,'User added.',1);['#nn','#nu','#np'].forEach(s=>$(s).value='');await load();}catch(e){say(m,e.message);}$('#ad').disabled=false;};
+const openM=()=>{$('#nm').textContent='';$('#mo').classList.add('on');setTimeout(()=>$('#nn').focus(),50);},closeM=()=>$('#mo').classList.remove('on');
+$('#openAdd').onclick=openM;$('#cl').onclick=closeM;$('#cn').onclick=closeM;$('#mo').addEventListener('click',e=>{if(e.target.id==='mo')closeM();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
+$('#ad').onclick=async()=>{const m=$('#nm');try{$('#ad').disabled=true;await api('POST',{name:$('#nn').value,uid:$('#nu').value,password:$('#np').value,role:$('#nrl').value});['#nn','#nu','#np'].forEach(s=>$(s).value='');closeM();say($('#m'),'User added.',1);await load();}catch(e){say(m,e.message);}$('#ad').disabled=false;};
 $('#lo').onclick=async()=>{await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})});location.href='/login.html';};
 if(LOCAL)fetch('/api/users').then(r=>{if(r.status===404||r.status===405||r.status===501)$('#lb').style.display='block';}).catch(()=>{$('#lb').style.display='block';});
 load();
